@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerges Shehata — Front-End Developer</title>
-<meta name="description" content="Front-end developer building clean, responsive websites with HTML, CSS and JavaScript.">
+<title>Gerges Shehata — 프런트엔드 개발자</title>
+<meta name="description" content="HTML, CSS, JavaScript로 깔끔한 반응형 웹사이트를 만드는 프런트엔드 개발자입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/index.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/index.ar.html">
@@ -30,13 +35,13 @@
     <span class="brand-name">Gerges Shehata</span>
   </a>
   <nav class="site-nav" id="site-nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#work">작업물</a>
+    <a href="#about">소개</a>
+    <a href="#contact">연락</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="언어">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">한국어</span></summary>
+      <summary><span class="lang-current">한국어</span></summary>
       <ul>
       <li><a href="index.html" lang="en" hreflang="en">English</a></li>
       <li><a href="index.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -52,27 +57,27 @@
       </ul>
     </details>
   </nav>
-  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-open-label="메뉴 열기" data-close-label="메뉴 닫기" aria-label="메뉴 열기">
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <main>
   <section class="hero">
-    <p class="eyebrow">Front-end developer · Cairo, Egypt</p>
-    <h1>Clean, responsive websites built with <em>HTML, CSS</em> and <em>JavaScript</em>.</h1>
-    <p class="lead">I turn ideas into fast, accessible pages that look right on every screen size: landing pages, business sites and personal portfolios. No page builders, no bloated templates, just hand-written front-end code.</p>
+    <p class="eyebrow">프런트엔드 개발자 · 이집트 카이로</p>
+    <h1><em>HTML, CSS</em>와 <em>JavaScript</em>로 만드는 깔끔한 반응형 웹사이트.</h1>
+    <p class="lead">아이디어를 어떤 화면 크기에서도 제대로 보이는 빠르고 접근성 좋은 페이지로 만듭니다. 랜딩 페이지, 기업 사이트, 개인 포트폴리오까지. 페이지 빌더도, 무거운 템플릿도 없이 프런트엔드 코드를 직접 작성합니다.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#work">See the work</a>
-      <a class="btn btn-ghost" href="#about">How I work</a>
+      <a class="btn btn-primary" href="#work">작업물 보기</a>
+      <a class="btn btn-ghost" href="#about">작업 방식</a>
     </div>
-    <p class="fine-print">All three projects below are self-initiated concept pieces, not paid client work.</p>
+    <p class="fine-print">아래 세 프로젝트는 모두 직접 기획한 콘셉트 작업물이며, 유료 고객 프로젝트가 아닙니다.</p>
   </section>
 
   <section class="work" id="work">
     <div class="section-head">
-      <h2>Selected work</h2>
-      <p>Three concept projects, each written from scratch in HTML and CSS with a small amount of JavaScript for interaction.</p>
+      <h2>주요 작업물</h2>
+      <p>세 개의 콘셉트 프로젝트로, 모두 HTML과 CSS로 처음부터 작성했고 상호작용을 위해 소량의 JavaScript를 더했습니다.</p>
     </div>
 
     <div class="work-grid">
@@ -84,10 +89,10 @@
           <div class="thumb-row"><span></span><span></span><span></span></div>
         </div>
         <div class="card-body">
-          <span class="tag">Business landing page</span>
+          <span class="tag">기업 랜딩 페이지</span>
           <h3>Northstar Advisory</h3>
-          <p>A conversion-focused landing page for a fictional operations consultancy: hero, service cards, process steps and a closing call to action.</p>
-          <span class="card-link">View project <span aria-hidden="true">→</span></span>
+          <p>가상의 운영 컨설팅 회사를 위한 전환 중심 랜딩 페이지입니다. 히어로 영역, 서비스 카드, 프로세스 단계, 마지막 행동 유도 버튼으로 구성했습니다.</p>
+          <span class="card-link">프로젝트 보기 <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
@@ -97,10 +102,10 @@
           <div class="thumb-mira-grid"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="card-body">
-          <span class="tag">Personal portfolio</span>
+          <span class="tag">개인 포트폴리오</span>
           <h3>Mira Vale</h3>
-          <p>An editorial portfolio for a fictional illustrator: large display type, an asymmetric work grid and a quiet, warm colour palette.</p>
-          <span class="card-link">View project <span aria-hidden="true">→</span></span>
+          <p>가상의 일러스트레이터를 위한 에디토리얼 포트폴리오입니다. 큰 제목 서체, 비대칭 작업 그리드, 차분하고 따뜻한 색감을 담았습니다.</p>
+          <span class="card-link">프로젝트 보기 <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
@@ -111,10 +116,10 @@
           <div class="thumb-levelup-pills"><span></span><span></span></div>
         </div>
         <div class="card-body">
-          <span class="tag">Gaming community site</span>
+          <span class="tag">게임 커뮤니티 사이트</span>
           <h3>LevelUp Arena</h3>
-          <p>A dark, high-contrast site for a fictional gaming community, with a tournament board, stat cards and a responsive navigation menu.</p>
-          <span class="card-link">View project <span aria-hidden="true">→</span></span>
+          <p>가상의 게임 커뮤니티를 위한 어둡고 대비가 강한 사이트입니다. 토너먼트 게시판, 전적 카드, 반응형 내비게이션 메뉴를 갖췄습니다.</p>
+          <span class="card-link">프로젝트 보기 <span aria-hidden="true">→</span></span>
         </div>
       </a>
     </div>
@@ -122,47 +127,47 @@
 
   <section class="about" id="about">
     <div class="about-text">
-      <h2>About</h2>
-      <p>I build the front end: the part of a website people actually see and use. That means semantic HTML, modern CSS layout (flexbox and grid), responsive breakpoints, and plain JavaScript for menus, filters and small interactions.</p>
-      <p>I work from a written brief, share progress as I go, and test every page on desktop and mobile before handing it over. If something is outside what I can do well, I say so before the project starts rather than after.</p>
-      <h3>How I work</h3>
+      <h2>소개</h2>
+      <p>사용자가 실제로 보고 쓰는 부분, 즉 프런트엔드를 만듭니다. 시맨틱 HTML, 최신 CSS 레이아웃(플렉스박스와 그리드), 반응형 브레이크포인트, 메뉴와 필터, 작은 상호작용을 위한 순수 JavaScript가 여기에 들어갑니다.</p>
+      <p>작성된 요구사항 문서를 바탕으로 작업하고, 진행 상황을 수시로 공유하며, 넘기기 전에 모든 페이지를 데스크톱과 모바일에서 테스트합니다. 제가 잘할 수 있는 범위를 벗어나는 일은 프로젝트가 끝난 뒤가 아니라 시작 전에 말씀드립니다.</p>
+      <h3>작업 방식</h3>
       <ul class="checklist">
-        <li>One clear scope agreed before the first line of code</li>
-        <li>Responsive layouts tested at phone, tablet and desktop widths</li>
-        <li>Organised, commented code the next developer can read</li>
-        <li>Delivery through a repository or a zipped folder, your choice</li>
+        <li>첫 줄의 코드를 쓰기 전에 작업 범위를 하나로 명확히 합의합니다</li>
+        <li>반응형 레이아웃을 휴대폰, 태블릿, 데스크톱 너비에서 모두 테스트합니다</li>
+        <li>다음 개발자가 바로 읽을 수 있게 정리하고 주석을 단 코드</li>
+        <li>저장소나 압축 폴더로 전달하며, 원하시는 방식을 고르시면 됩니다</li>
       </ul>
     </div>
     <aside class="about-side">
-      <h3>Tools I use</h3>
+      <h3>사용하는 도구</h3>
       <ul class="chips">
         <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Flexbox</li><li>CSS Grid</li>
-        <li>Responsive design</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
-        <li>Figma (handoff)</li><li>Chrome DevTools</li>
+        <li>반응형 디자인</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
+        <li>Figma(디자인 전달)</li><li>Chrome DevTools</li>
       </ul>
-      <h3>What I can build</h3>
+      <h3>만들 수 있는 것</h3>
       <ul class="plain-list">
-        <li>Business and service landing pages</li>
-        <li>Personal and portfolio websites</li>
-        <li>Website redesigns and layout fixes</li>
-        <li>Interactive components in JavaScript</li>
+        <li>기업 및 서비스 랜딩 페이지</li>
+        <li>개인 웹사이트와 포트폴리오 사이트</li>
+        <li>웹사이트 리뉴얼과 레이아웃 수정</li>
+        <li>JavaScript로 만드는 인터랙티브 컴포넌트</li>
       </ul>
     </aside>
   </section>
 
   <section class="contact" id="contact">
-    <h2>Let's build something</h2>
-    <p>Available for freelance front-end work, roughly 20 to 30 hours a week. Open any of the three samples below to see how I work: scope first, then the pages, then a mobile pass.</p>
+    <h2>함께 무언가를 만들어 봅시다</h2>
+    <p>프런트엔드 프리랜스 작업을 주당 20~30시간 정도 맡을 수 있습니다. 아래 세 예시 중 하나를 열어 제 작업 방식을 확인해 보세요. 먼저 범위를 정하고, 페이지를 만들고, 마지막으로 모바일을 점검합니다.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#work">See the three projects</a>
-      <a class="btn btn-ghost" href="northstar.html">Start with a sample</a>
+      <a class="btn btn-primary" href="#work">세 프로젝트 보기</a>
+      <a class="btn btn-ghost" href="northstar.html">예시부터 보기</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p><strong>Note on the work:</strong> Northstar Advisory, Mira Vale and LevelUp Arena are self-initiated concept projects. The brands, copy and logos are fictional and were created to demonstrate front-end work; they are not paid client projects.</p>
-  <p class="copyright">© 2026 Gerges Shehata. Built by hand with HTML, CSS and JavaScript.</p>
+  <p><strong>작업물 안내:</strong> Northstar Advisory, Mira Vale, LevelUp Arena는 모두 직접 기획한 콘셉트 프로젝트입니다. 브랜드와 문구, 로고는 모두 가상이며 프런트엔드 작업을 보여 드리기 위해 만들었습니다. 유료 고객 프로젝트가 아닙니다.</p>
+  <p class="copyright">© 2026 Gerges Shehata. HTML, CSS, JavaScript로 직접 만들었습니다.</p>
 </footer>
 <script src="nav.js"></script>
 </body>

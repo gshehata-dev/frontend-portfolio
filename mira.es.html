@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mira Vale — concept personal portfolio</title>
-<meta name="description" content="Concept project: an editorial personal portfolio for a fictional illustrator.">
+<title>Mira Vale — portafolio personal conceptual</title>
+<meta name="description" content="Proyecto conceptual: un portafolio personal editorial para una ilustradora ficticia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mira.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/mira.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/mira.ar.html">
@@ -24,18 +29,18 @@
 <link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/mira.html">
 </head>
 <body>
-<div class="mv-concept">Self-initiated concept project · fictional designer, not a real client</div>
+<div class="mv-concept">Proyecto conceptual propio · diseñadora ficticia, no es una cliente real</div>
 
 <header class="mv-header">
   <a class="mv-brand" href="index.html">Mira Vale</a>
   <nav class="mv-nav" id="mv-nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#work">Trabajos</a>
+    <a href="#about">Sobre mí</a>
+    <a href="#contact">Contacto</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="Idioma">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">Español</span></summary>
+      <summary><span class="lang-current">Español</span></summary>
       <ul>
       <li><a href="mira.html" lang="en" hreflang="en">English</a></li>
       <li><a href="mira.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -51,75 +56,75 @@
       </ul>
     </details>
   </nav>
-  <button class="mv-toggle" id="mv-toggle" aria-expanded="false" aria-controls="mv-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="mv-toggle" id="mv-toggle" aria-expanded="false" aria-controls="mv-nav" data-open-label="Abrir menú" data-close-label="Cerrar menú" aria-label="Abrir menú"><span></span><span></span><span></span></button>
 </header>
 
 <main>
   <section class="mv-hero">
-    <h1>Illustration for stories that need a <em>mood</em>.</h1>
+    <h1>Ilustración para historias que necesitan un <em>clima</em> propio.</h1>
     <div class="mv-hero-side">
-      <p>Editorial and book illustration, character design and small animated loops. Based in Lisbon, working with publishers, studios and independent writers.</p>
-      <p class="mv-meta">Selected work · 2023–2026</p>
+      <p>Ilustración editorial y de libros, diseño de personajes y pequeños bucles animados. Trabajo desde Lisboa con editoriales, estudios y autores independientes.</p>
+      <p class="mv-meta">Trabajos seleccionados · 2023–2026</p>
     </div>
   </section>
 
   <section class="mv-work" id="work">
     <article class="mv-piece mv-a">
       <div class="mv-art" aria-hidden="true"><span class="mv-sun"></span><span class="mv-hill"></span><span class="mv-birds"></span><span class="mv-birds two"></span></div>
-      <h2>Night Orchard</h2>
-      <p>Book cover series · gouache texture, digital colour</p>
+      <h2>Huerto nocturno</h2>
+      <p>Serie de cubiertas de libro · textura de gouache, color digital</p>
     </article>
     <article class="mv-piece mv-b">
       <div class="mv-art" aria-hidden="true"><span class="mv-arch"></span><span class="mv-figure"></span></div>
-      <h2>House of Small Hours</h2>
-      <p>Editorial spread · ink line, flat colour</p>
+      <h2>La casa de las horas pequeñas</h2>
+      <p>Doble página editorial · línea de tinta, color plano</p>
     </article>
     <article class="mv-piece mv-c">
       <div class="mv-art" aria-hidden="true"><span class="mv-moon"></span><span class="mv-ripple"></span><span class="mv-ripple two"></span></div>
-      <h2>Tide Almanac</h2>
-      <p>Poster series · risograph simulation</p>
+      <h2>Almanaque de mareas</h2>
+      <p>Serie de carteles · simulación de risografía</p>
     </article>
     <article class="mv-piece mv-d">
       <div class="mv-art" aria-hidden="true"><span class="mv-ring"></span><span class="mv-orb"></span><span class="mv-orb small"></span></div>
-      <h2>Paper Constellations</h2>
-      <p>Children's book · character design</p>
+      <h2>Constelaciones de papel</h2>
+      <p>Libro infantil · diseño de personajes</p>
     </article>
     <article class="mv-piece mv-e">
       <div class="mv-art" aria-hidden="true"><span class="mv-stripe"></span><span class="mv-stripe s2"></span><span class="mv-stripe s3"></span></div>
-      <h2>Field Notes</h2>
-      <p>Zine · two-colour print</p>
+      <h2>Cuaderno de campo</h2>
+      <p>Fanzine · impresión a dos tintas</p>
     </article>
     <article class="mv-piece mv-f">
       <div class="mv-art" aria-hidden="true"><span class="mv-window"></span><span class="mv-desk"></span><span class="mv-plant"></span></div>
-      <h2>The Quiet Studio</h2>
-      <p>Interior illustration · digital</p>
+      <h2>El estudio silencioso</h2>
+      <p>Ilustración de interiores · digital</p>
     </article>
   </section>
 
   <section class="mv-about" id="about">
     <div class="mv-portrait" aria-hidden="true"><span>MV</span></div>
     <div class="mv-about-text">
-      <h2>About</h2>
-      <p>I am an illustrator working between traditional media and digital finishing. My work sits somewhere between picture books and editorial: warm palettes, simple shapes, and a lot of attention to the quiet parts of a scene.</p>
-      <p>Recent collaborations include independent publishers, a small animation studio and two literary magazines. I take on four to six projects a year so each one gets proper time.</p>
-      <h3>Selected clients</h3>
+      <h2>Sobre mí</h2>
+      <p>Soy ilustradora y trabajo entre los medios tradicionales y el acabado digital. Mi trabajo está a medio camino entre el álbum ilustrado y lo editorial: paletas cálidas, formas sencillas y mucha atención a las partes silenciosas de una escena.</p>
+      <p>Entre mis colaboraciones recientes hay editoriales independientes, un pequeño estudio de animación y dos revistas literarias. Acepto entre cuatro y seis proyectos al año para poder darle a cada uno el tiempo que merece.</p>
+      <h3>Clientes seleccionados</h3>
       <ul class="mv-clients">
-        <li>Fictional Press (concept)</li>
-        <li>Lantern Studio (concept)</li>
-        <li>The Quiet Review (concept)</li>
+        <li>Fictional Press (concepto)</li>
+        <li>Lantern Studio (concepto)</li>
+        <li>The Quiet Review (concepto)</li>
       </ul>
     </div>
   </section>
 
   <section class="mv-contact" id="contact">
-    <h2>Commissions</h2>
-    <p>Open for book covers, editorial commissions and character work from spring 2027.</p>
-    <p class="mv-back"><a href="index.html">← Back to the portfolio</a></p>
+    <h2>Encargos</h2>
+    <p>Acepto cubiertas de libro, encargos editoriales y trabajo de personajes a partir de la primavera de 2027.</p>
+    <p class="mv-back"><a href="index.html">← Volver al portafolio</a></p>
   </section>
 </main>
 
 <footer class="mv-footer">
-  <p><strong>Concept project.</strong> Mira Vale is a fictional designer created to demonstrate editorial layout, typography and responsive design. The illustrations shown are CSS shapes, not real artwork. Built by Gerges Shehata with HTML and CSS.</p>
+  <p><strong>Proyecto conceptual.</strong> Mira Vale es una diseñadora ficticia creada para mostrar maquetación editorial, tipografía y diseño adaptable. Las ilustraciones que se ven son formas CSS, no obra real. Hecho por Gerges Shehata con HTML y CSS.</p>
 </footer>
 <script>
 (function(){var t=document.getElementById('mv-toggle'),n=document.getElementById('mv-nav');if(!t||!n)return;t.addEventListener('click',function(){var o=n.classList.toggle('is-open');t.classList.toggle('is-open',o);t.setAttribute('aria-expanded',o?'true':'false');});})();

@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mira Vale — concept personal portfolio</title>
-<meta name="description" content="Concept project: an editorial personal portfolio for a fictional illustrator.">
+<title>Mira Vale — 概念个人作品集</title>
+<meta name="description" content="概念项目：为一位虚构插画师制作的杂志风个人作品集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mira.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/mira.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/mira.ar.html">
@@ -24,18 +29,18 @@
 <link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/mira.html">
 </head>
 <body>
-<div class="mv-concept">Self-initiated concept project · fictional designer, not a real client</div>
+<div class="mv-concept">自主发起的概念项目 · 虚构设计师，并非真实客户</div>
 
 <header class="mv-header">
   <a class="mv-brand" href="index.html">Mira Vale</a>
   <nav class="mv-nav" id="mv-nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#work">作品</a>
+    <a href="#about">关于</a>
+    <a href="#contact">联系</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="语言">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">中文</span></summary>
+      <summary><span class="lang-current">中文</span></summary>
       <ul>
       <li><a href="mira.html" lang="en" hreflang="en">English</a></li>
       <li><a href="mira.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -51,75 +56,75 @@
       </ul>
     </details>
   </nav>
-  <button class="mv-toggle" id="mv-toggle" aria-expanded="false" aria-controls="mv-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="mv-toggle" id="mv-toggle" aria-expanded="false" aria-controls="mv-nav" data-open-label="打开菜单" data-close-label="关闭菜单" aria-label="打开菜单"><span></span><span></span><span></span></button>
 </header>
 
 <main>
   <section class="mv-hero">
-    <h1>Illustration for stories that need a <em>mood</em>.</h1>
+    <h1>为需要<em>氛围</em>的故事而作的插画。</h1>
     <div class="mv-hero-side">
-      <p>Editorial and book illustration, character design and small animated loops. Based in Lisbon, working with publishers, studios and independent writers.</p>
-      <p class="mv-meta">Selected work · 2023–2026</p>
+      <p>杂志与书籍插画、角色设计和小型循环动画。现居里斯本，与出版社、工作室和独立作者合作。</p>
+      <p class="mv-meta">精选作品 · 2023–2026</p>
     </div>
   </section>
 
   <section class="mv-work" id="work">
     <article class="mv-piece mv-a">
       <div class="mv-art" aria-hidden="true"><span class="mv-sun"></span><span class="mv-hill"></span><span class="mv-birds"></span><span class="mv-birds two"></span></div>
-      <h2>Night Orchard</h2>
-      <p>Book cover series · gouache texture, digital colour</p>
+      <h2>夜之果园</h2>
+      <p>书籍封面系列 · 水粉质感，数码上色</p>
     </article>
     <article class="mv-piece mv-b">
       <div class="mv-art" aria-hidden="true"><span class="mv-arch"></span><span class="mv-figure"></span></div>
-      <h2>House of Small Hours</h2>
-      <p>Editorial spread · ink line, flat colour</p>
+      <h2>小时光之屋</h2>
+      <p>杂志跨页 · 墨线，平涂上色</p>
     </article>
     <article class="mv-piece mv-c">
       <div class="mv-art" aria-hidden="true"><span class="mv-moon"></span><span class="mv-ripple"></span><span class="mv-ripple two"></span></div>
-      <h2>Tide Almanac</h2>
-      <p>Poster series · risograph simulation</p>
+      <h2>潮汐历书</h2>
+      <p>海报系列 · 孔版印刷效果模拟</p>
     </article>
     <article class="mv-piece mv-d">
       <div class="mv-art" aria-hidden="true"><span class="mv-ring"></span><span class="mv-orb"></span><span class="mv-orb small"></span></div>
-      <h2>Paper Constellations</h2>
-      <p>Children's book · character design</p>
+      <h2>纸上的星座</h2>
+      <p>儿童绘本 · 角色设计</p>
     </article>
     <article class="mv-piece mv-e">
       <div class="mv-art" aria-hidden="true"><span class="mv-stripe"></span><span class="mv-stripe s2"></span><span class="mv-stripe s3"></span></div>
-      <h2>Field Notes</h2>
-      <p>Zine · two-colour print</p>
+      <h2>野外笔记</h2>
+      <p>独立杂志 · 双色印刷</p>
     </article>
     <article class="mv-piece mv-f">
       <div class="mv-art" aria-hidden="true"><span class="mv-window"></span><span class="mv-desk"></span><span class="mv-plant"></span></div>
-      <h2>The Quiet Studio</h2>
-      <p>Interior illustration · digital</p>
+      <h2>安静的工作室</h2>
+      <p>室内场景插画 · 数码绘制</p>
     </article>
   </section>
 
   <section class="mv-about" id="about">
     <div class="mv-portrait" aria-hidden="true"><span>MV</span></div>
     <div class="mv-about-text">
-      <h2>About</h2>
-      <p>I am an illustrator working between traditional media and digital finishing. My work sits somewhere between picture books and editorial: warm palettes, simple shapes, and a lot of attention to the quiet parts of a scene.</p>
-      <p>Recent collaborations include independent publishers, a small animation studio and two literary magazines. I take on four to six projects a year so each one gets proper time.</p>
-      <h3>Selected clients</h3>
+      <h2>关于</h2>
+      <p>我是一名在传统媒材与数码后期之间工作的插画师。我的作品介于绘本与杂志插画之间：温暖的色调、简洁的形状，以及对画面安静之处的用心。</p>
+      <p>近期合作方包括独立出版社、一家小型动画工作室和两本文艺杂志。我每年只接四到六个项目，好让每一个都有足够的时间。</p>
+      <h3>合作过的客户</h3>
       <ul class="mv-clients">
-        <li>Fictional Press (concept)</li>
-        <li>Lantern Studio (concept)</li>
-        <li>The Quiet Review (concept)</li>
+        <li>Fictional Press（概念）</li>
+        <li>Lantern Studio（概念）</li>
+        <li>The Quiet Review（概念）</li>
       </ul>
     </div>
   </section>
 
   <section class="mv-contact" id="contact">
-    <h2>Commissions</h2>
-    <p>Open for book covers, editorial commissions and character work from spring 2027.</p>
-    <p class="mv-back"><a href="index.html">← Back to the portfolio</a></p>
+    <h2>约稿</h2>
+    <p>自 2027 年春季起，接受书籍封面、杂志插画与角色设计的约稿。</p>
+    <p class="mv-back"><a href="index.html">← 返回作品集</a></p>
   </section>
 </main>
 
 <footer class="mv-footer">
-  <p><strong>Concept project.</strong> Mira Vale is a fictional designer created to demonstrate editorial layout, typography and responsive design. The illustrations shown are CSS shapes, not real artwork. Built by Gerges Shehata with HTML and CSS.</p>
+  <p><strong>概念项目。</strong>Mira Vale 是为展示杂志式排版、字体运用与响应式设计而虚构的设计师。页面中的插画由 CSS 图形构成，并非真实作品。由 Gerges Shehata 以 HTML 和 CSS 构建。</p>
 </footer>
 <script>
 (function(){var t=document.getElementById('mv-toggle'),n=document.getElementById('mv-nav');if(!t||!n)return;t.addEventListener('click',function(){var o=n.classList.toggle('is-open');t.classList.toggle('is-open',o);t.setAttribute('aria-expanded',o?'true':'false');});})();

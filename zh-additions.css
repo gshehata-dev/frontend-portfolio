@@ -1,0 +1,65 @@
+/* ==========================================================================
+   zh-additions.css · Simplified Chinese (zh-Hans) typography
+   Apply after style.css, northstar.css, mira.css and levelup.css.
+   Selectors are scoped with :lang(zh), so the same file can be loaded
+   globally without touching any English page.
+   Measured on the four localized pages at 1280px wide; the numbers below are
+   what produced clean line breaks in the headings.
+   ========================================================================== */
+
+/* Body: give the stack a CJK sans after Inter, and open the line-height. */
+:lang(zh) body {
+  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  line-break: strict;
+}
+
+/* Headings: Instrument Serif has no CJK glyphs, so name a CJK serif next in
+   line. Zero tracking (the source uses -0.01em, which makes hanzi collide) and
+   a line-height that fits the full em box. */
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3 {
+  font-family: "Instrument Serif", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* levelup.html is a gothic/sans design, so it keeps a CJK sans (higher
+   specificity than the rule above, no !important needed). */
+:lang(zh) .lu-hero h1,
+:lang(zh) .lu-tournaments h2,
+:lang(zh) .lu-roster h2,
+:lang(zh) .lu-community h2,
+:lang(zh) .lu-join h2,
+:lang(zh) .lu-info h3,
+:lang(zh) .lu-card h3 {
+  font-family: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* Headlines: ~12% smaller than the Latin sizes (hanzi fill the em box and read
+   heavier), and max-width in em instead of ch. 20ch was only ~10 hanzi wide. */
+:lang(zh) .hero h1    { font-size: clamp(2rem,   4.6vw, 3.4rem); max-width: 15em; }
+:lang(zh) .ns-hero h1 { font-size: clamp(1.9rem, 4vw,   2.9rem); max-width: 14em; }
+:lang(zh) .mv-hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.9rem); max-width: 12em; }
+:lang(zh) .lu-hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); max-width: 12em; }
+
+/* Synthetic italic on hanzi looks like a skew, not a typeface. The accent
+   colour stays. */
+:lang(zh) .mv-hero h1 em { font-style: normal; }
+
+/* Micro-labels that held English uppercase: .1em–.16em tracking opens visible
+   gaps between hanzi. */
+:lang(zh) :is(.eyebrow, .tag, .concept-note, .ns-eyebrow, .ns-panel-foot,
+                   .ns-steps span, .mv-concept, .mv-meta, .lu-concept,
+                   .lu-eyebrow, .lu-date span, .lu-prize span,
+                   .about-text h3, .about-side h3) {
+  letter-spacing: .04em;
+}
+
+/* Pull quote: 1.35 was tight for CJK. */
+:lang(zh) blockquote { line-height: 1.7; }

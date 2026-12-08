@@ -1,0 +1,102 @@
+/* ============================================================
+   rtl-additions.css — Arabic build of the portfolio
+   ------------------------------------------------------------
+   Every rule is scoped to html[dir="rtl"], so nothing here can
+   affect the English pages.
+
+   HOW TO MERGE
+   1. The @import line goes at the very top of each stylesheet
+      (above the first rule), once per file.
+   2. The SHARED block goes into all four stylesheets.
+   3. Each PAGE block goes only into the stylesheet named above it.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap");
+
+/* ---------- SHARED — paste into all four stylesheets ---------- */
+
+/* Inter has no Arabic glyphs, so Arabic text falls back to the OS font.
+   IBM Plex Sans Arabic keeps the same neo-grotesque feel as Inter. */
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input {
+  font-family: "IBM Plex Sans Arabic", "Inter", system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* Arabic is cursive. Letter-spacing (used throughout the design for small
+   uppercase labels) splits the joins between letters and makes the text
+   look broken, so it is reset for every element in the RTL build. */
+html[dir="rtl"] * { letter-spacing: normal; }
+
+/* ...except the Latin wordmark, which keeps its tracking. */
+html[dir="rtl"] .lu-brand,
+html[dir="rtl"] .lu-brand span,
+html[dir="rtl"] .thumb-levelup-title { letter-spacing: .12em; }
+
+
+/* ---------- style.css — index.html ---------- */
+
+html[dir="rtl"] h1,
+html[dir="rtl"] .eyebrow { font-family: "IBM Plex Sans Arabic", "Inter", sans-serif; }
+
+/* Checklist: the ::before dot is pinned to left: 0, so mirror the padding too. */
+html[dir="rtl"] .checklist li { padding-left: 0; padding-right: 26px; }
+html[dir="rtl"] .checklist li::before { left: auto; right: 0; }
+
+/* Native list markers move to the right edge under RTL; padding must follow. */
+html[dir="rtl"] .plain-list { padding-left: 0; padding-right: 18px; }
+
+/* Decorative pills inside the LevelUp thumbnail. */
+html[dir="rtl"] .thumb-levelup-pills { left: auto; right: 16px; }
+
+
+/* ---------- northstar.css — northstar.html ---------- */
+
+/* The page is set in Instrument Serif, which has no Arabic. Noto Naskh Arabic
+   keeps the editorial serif voice for the headings and the big stat numbers. */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .ns-mark,
+html[dir="rtl"] .ns-stats strong { font-family: "Noto Naskh Arabic", "IBM Plex Sans Arabic", Georgia, serif; }
+
+html[dir="rtl"] .ns-card ul { padding-left: 0; padding-right: 18px; }
+
+/* Quote accent bar moves to the right edge, and the rounded corners flip. */
+html[dir="rtl"] .ns-quote blockquote {
+  border-left: 0;
+  border-right: 3px solid var(--ns-green);
+  border-radius: 12px 0 0 12px;
+}
+
+
+/* ---------- mira.css — mira.html ---------- */
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] .mv-brand,
+html[dir="rtl"] .mv-portrait span { font-family: "Noto Naskh Arabic", "IBM Plex Sans Arabic", Georgia, serif; }
+
+
+/* ---------- levelup.css — levelup.html ---------- */
+
+/* Space Grotesk has no Arabic; IBM Plex Sans Arabic Bold carries the same
+   geometric, high-contrast weight. */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .lu-date strong,
+html[dir="rtl"] .lu-prize strong,
+html[dir="rtl"] .lu-stats strong,
+html[dir="rtl"] .lu-avatar { font-family: "IBM Plex Sans Arabic", "Space Grotesk", sans-serif; }
+
+/* Date column: the divider sits on the side facing the row content. */
+html[dir="rtl"] .lu-date {
+  border-right: 0;
+  border-left: 1px solid var(--lu-line);
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+/* Prize figures align towards the register button, which is now on the left. */
+html[dir="rtl"] .lu-prize { text-align: left; }

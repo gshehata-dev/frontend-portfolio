@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = ["index.html", "northstar.html", "mira.html", "levelup.html"];
 const STYLES = ["style.css", "northstar.css", "mira.css", "levelup.css"];
+const LAYERS = ["rtl-additions.css", "hi-additions.css", "zh-additions.css", "ja-additions.css", "ko-additions.css", "lang.css"];
 const LIVE_BASE = (process.env.SITE_BASE || "https://frontend-developer-portfolio.surge.sh").replace(/\/+$/, "");
 const live = process.argv.includes("--live");
 
@@ -76,12 +77,16 @@ for (const sheet of STYLES) {
   check(`${sheet}: balanced braces`, open === close, `${open} { vs ${close} }`);
   check(`${sheet}: has rules`, open > 10, `${open} rules`);
 }
-check("index.html: loads style.css", /href="style\.css"/.test(html["index.html"]));
-for (const page of ["northstar.html", "mira.html", "levelup.html"]) {
-  const own = page.replace(".html", ".css");
+for (const page of PAGES) {
+  const own = page === "index.html" ? "style.css" : page.replace(".html", ".css");
   check(`${page}: loads its own stylesheet`, new RegExp(`href="${own.replace(".", "\\.")}"`).test(html[page]));
-  const local = [...html[page].matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].filter((m) => !/https?:/.test(m[0]));
-  check(`${page}: loads its own stylesheet plus lang.css`, local.length === 2, `found ${local.length}`);
+  const local = [...html[page].matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)]
+    .filter((m) => !/https?:/.test(m[0]))
+    .map((m) => (m[0].match(/href="([^"]+)"/) || [])[1]);
+  const expected = [own, ...LAYERS];
+  check(`${page}: loads its own stylesheet, the five language layers and lang.css`,
+    local.length === expected.length && expected.every((f) => local.includes(f)),
+    `found ${local.join(", ")}`);
 }
 
 // 6. Script parses

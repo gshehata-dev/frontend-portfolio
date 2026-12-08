@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LevelUp Arena — concept gaming community site</title>
-<meta name="description" content="Concept project: a dark, high-contrast site for a fictional gaming community.">
+<title>LevelUp Arena — 콘셉트 게임 커뮤니티 사이트</title>
+<meta name="description" content="콘셉트 프로젝트: 가상의 게임 커뮤니티를 위한 어둡고 대비가 강한 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="levelup.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/levelup.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/levelup.ar.html">
@@ -24,19 +29,19 @@
 <link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/levelup.html">
 </head>
 <body>
-<div class="lu-concept">Self-initiated concept project · fictional community, not a real client</div>
+<div class="lu-concept">직접 기획한 콘셉트 프로젝트 · 가상의 커뮤니티이며 실제 고객이 아닙니다</div>
 
 <header class="lu-header">
   <a class="lu-brand" href="index.html"><span class="lu-bolt" aria-hidden="true">▲</span> LEVELUP<span>ARENA</span></a>
   <nav class="lu-nav" id="lu-nav">
-    <a href="#tournaments">Tournaments</a>
-    <a href="#roster">Roster</a>
-    <a href="#community">Community</a>
-    <a class="lu-cta" href="#join">Join the server</a>
+    <a href="#tournaments">토너먼트</a>
+    <a href="#roster">로스터</a>
+    <a href="#community">커뮤니티</a>
+    <a class="lu-cta" href="#join">서버 참여</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="언어">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">한국어</span></summary>
+      <summary><span class="lang-current">한국어</span></summary>
       <ul>
       <li><a href="levelup.html" lang="en" hreflang="en">English</a></li>
       <li><a href="levelup.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -52,84 +57,84 @@
       </ul>
     </details>
   </nav>
-  <button class="lu-toggle" id="lu-toggle" aria-expanded="false" aria-controls="lu-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="lu-toggle" id="lu-toggle" aria-expanded="false" aria-controls="lu-nav" data-open-label="메뉴 열기" data-close-label="메뉴 닫기" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
 </header>
 
 <main>
   <section class="lu-hero">
     <div class="lu-glow" aria-hidden="true"></div>
-    <p class="lu-eyebrow">Season 4 · registration open</p>
-    <h1>Play harder.<br>Climb faster.</h1>
-    <p class="lu-lead">A competitive community for players who take the game seriously but not themselves. Weekly brackets, coaching nights and a ladder that actually means something.</p>
+    <p class="lu-eyebrow">시즌 4 · 참가 신청 접수 중</p>
+    <h1>더 치열하게 플레이하세요.<br>더 빠르게 올라가세요.</h1>
+    <p class="lu-lead">게임은 진지하게, 자신은 가볍게 대하는 플레이어를 위한 경쟁 커뮤니티입니다. 매주 열리는 대진표와 코칭 나이트, 그리고 실제로 의미 있는 레더가 있습니다.</p>
     <div class="lu-actions">
-      <a class="lu-btn" href="#join">Create your profile</a>
-      <a class="lu-btn ghost" href="#tournaments">This week's bracket</a>
+      <a class="lu-btn" href="#join">프로필 만들기</a>
+      <a class="lu-btn ghost" href="#tournaments">이번 주 대진표</a>
     </div>
     <ul class="lu-stats">
-      <li><strong>14.2k</strong><span>active players</span></li>
-      <li><strong>320</strong><span>matches this week</span></li>
-      <li><strong>$4,800</strong><span>season prize pool</span></li>
+      <li><strong>14.2k</strong><span>활성 플레이어</span></li>
+      <li><strong>320</strong><span>이번 주 경기 수</span></li>
+      <li><strong>$4,800</strong><span>시즌 상금 풀</span></li>
     </ul>
   </section>
 
   <section class="lu-tournaments" id="tournaments">
     <div class="lu-section-head">
-      <h2>Upcoming tournaments</h2>
-      <p>Free entry, open brackets, best of three until the final.</p>
+      <h2>예정된 토너먼트</h2>
+      <p>참가비 무료, 대진표 공개, 결승 전까지 3판 2선승제.</p>
     </div>
     <ul class="lu-list">
       <li>
-        <div class="lu-date"><strong>12</strong><span>DEC</span></div>
-        <div class="lu-info"><h3>Winter Clash · 5v5</h3><p>Tactical shooter bracket · 32 teams · casters on the main channel</p></div>
-        <div class="lu-prize"><span>Prize</span><strong>$1,200</strong></div>
-        <a class="lu-row-btn" href="#join">Register</a>
+        <div class="lu-date"><strong>12</strong><span>12월</span></div>
+        <div class="lu-info"><h3>윈터 클래시 · 5v5</h3><p>택티컬 슈터 부문 · 32팀 · 메인 채널 중계</p></div>
+        <div class="lu-prize"><span>상금</span><strong>$1,200</strong></div>
+        <a class="lu-row-btn" href="#join">신청</a>
       </li>
       <li>
-        <div class="lu-date"><strong>15</strong><span>DEC</span></div>
-        <div class="lu-info"><h3>Ladder Reset Night</h3><p>Solo ladder · open queue · coaching stream afterwards</p></div>
-        <div class="lu-prize"><span>Prize</span><strong>Rank points</strong></div>
-        <a class="lu-row-btn" href="#join">Register</a>
+        <div class="lu-date"><strong>15</strong><span>12월</span></div>
+        <div class="lu-info"><h3>레더 리셋 나이트</h3><p>솔로 레더 · 오픈 큐 · 이후 코칭 방송</p></div>
+        <div class="lu-prize"><span>상금</span><strong>랭크 포인트</strong></div>
+        <a class="lu-row-btn" href="#join">신청</a>
       </li>
       <li>
-        <div class="lu-date"><strong>21</strong><span>DEC</span></div>
-        <div class="lu-info"><h3>Rookie Cup · 3v3</h3><p>Under-1000 rank only · 64 teams · double elimination</p></div>
-        <div class="lu-prize"><span>Prize</span><strong>$600</strong></div>
-        <a class="lu-row-btn" href="#join">Register</a>
+        <div class="lu-date"><strong>21</strong><span>12월</span></div>
+        <div class="lu-info"><h3>루키 컵 · 3v3</h3><p>랭크 1000 미만 한정 · 64팀 · 더블 엘리미네이션</p></div>
+        <div class="lu-prize"><span>상금</span><strong>$600</strong></div>
+        <a class="lu-row-btn" href="#join">신청</a>
       </li>
     </ul>
   </section>
 
   <section class="lu-roster" id="roster">
-    <h2>Featured players</h2>
+    <h2>주목할 플레이어</h2>
     <div class="lu-cards">
-      <article class="lu-card"><span class="lu-avatar">NX</span><h3>Nyx</h3><p>Entry fragger · 1,842 ELO</p></article>
-      <article class="lu-card"><span class="lu-avatar">VX</span><h3>Vex</h3><p>Support · 1,711 ELO</p></article>
-      <article class="lu-card"><span class="lu-avatar">OR</span><h3>Orbit</h3><p>In-game leader · 1,960 ELO</p></article>
-      <article class="lu-card"><span class="lu-avatar">KD</span><h3>Koda</h3><p>Sniper · 1,688 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">NX</span><h3>Nyx</h3><p>엔트리 프래거 · 1,842 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">VX</span><h3>Vex</h3><p>서포트 · 1,711 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">OR</span><h3>Orbit</h3><p>인게임 리더 · 1,960 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">KD</span><h3>Koda</h3><p>저격수 · 1,688 ELO</p></article>
     </div>
   </section>
 
   <section class="lu-community" id="community">
     <div>
-      <h2>Built for the people who show up</h2>
-      <p>Weekly coaching sessions with our top players, a beginner ladder that does not punish you for learning, and a review system where every match gets watched by a moderator.</p>
+      <h2>매번 자리를 지키는 사람들을 위해</h2>
+      <p>상위 플레이어가 진행하는 주간 코칭, 배우는 중이라고 불이익을 주지 않는 초보자 레더, 그리고 모든 경기를 운영자가 직접 확인하는 검토 시스템이 있습니다.</p>
     </div>
     <ul class="lu-features">
-      <li><strong>Coaching nights</strong><span>Every Tuesday, free for members</span></li>
-      <li><strong>Reviewed matches</strong><span>Anti-cheat review on every bracket</span></li>
-      <li><strong>Open ladder</strong><span>Reset each season, no pay-to-enter</span></li>
+      <li><strong>코칭 나이트</strong><span>매주 화요일, 회원 무료</span></li>
+      <li><strong>경기 검토</strong><span>모든 대진에 부정행위 검토 적용</span></li>
+      <li><strong>오픈 레더</strong><span>시즌마다 리셋, 참가비 없음</span></li>
     </ul>
   </section>
 
   <section class="lu-join" id="join">
-    <h2>Season 4 starts in twelve days</h2>
-    <p>Free account, no entry fee, open to players of every rank.</p>
-    <a class="lu-btn" href="index.html">Back to the portfolio</a>
+    <h2>시즌 4가 12일 후 시작됩니다</h2>
+    <p>무료 계정, 참가비 없음, 모든 랭크의 플레이어에게 열려 있습니다.</p>
+    <a class="lu-btn" href="index.html">포트폴리오로 돌아가기</a>
   </section>
 </main>
 
 <footer class="lu-footer">
-  <p><strong>Concept project.</strong> LevelUp Arena is a fictional gaming community created to demonstrate dark UI design, layout and responsive behaviour. No real tournaments, players or prize money are shown. Built by Gerges Shehata with HTML, CSS and JavaScript.</p>
+  <p><strong>콘셉트 프로젝트.</strong> LevelUp Arena는 어두운 UI 디자인과 레이아웃, 반응형 동작을 보여 드리기 위해 만든 가상의 게임 커뮤니티입니다. 실제 토너먼트나 플레이어, 상금은 포함되어 있지 않습니다. Gerges Shehata가 HTML, CSS, JavaScript로 제작했습니다.</p>
 </footer>
 <script>
 (function(){var t=document.getElementById('lu-toggle'),n=document.getElementById('lu-nav');if(!t||!n)return;t.addEventListener('click',function(){var o=n.classList.toggle('is-open');t.classList.toggle('is-open',o);t.setAttribute('aria-expanded',o?'true':'false');});})();

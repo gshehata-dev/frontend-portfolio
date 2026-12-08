@@ -28,13 +28,6 @@
 .lang details[open] > summary { opacity: 1; }
 .lang summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
-.lang-label {
-  font-size: .7em;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  opacity: .6;
-}
-
 .lang ul {
   position: absolute;
   inset-inline-end: 0;
@@ -66,42 +59,12 @@
 .lang li span[aria-current="true"] { font-weight: 700; opacity: .5; }
 
 @media (max-width: 700px) {
-  .lang-label { display: none; }
   .lang summary { padding: 7px 10px; }
-}
-
-/* The Latin faces used by these pages (Inter, Instrument Serif, Space Grotesk)
-   carry no Arabic, Devanagari, Chinese, Japanese or Korean glyphs. Without a
-   matching stack the browser falls back to whatever the device happens to
-   have, which is why the Arabic pages in particular looked wrong. */
-html[lang="ar"] body,
-html[lang="ar"] body * {
-  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro",
-    "Arabic Typesetting", "Traditional Arabic", system-ui, sans-serif !important;
-}
-html[lang="hi"] body,
-html[lang="hi"] body * {
-  font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, system-ui, sans-serif !important;
-}
-html[lang="zh"] body,
-html[lang="zh"] body * {
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif !important;
-}
-html[lang="ja"] body,
-html[lang="ja"] body * {
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif !important;
-}
-html[lang="ko"] body,
-html[lang="ko"] body * {
-  font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif !important;
 }
 
 /* Right-to-left: the panel opens from the inline-start edge, and the wide
    letter-spacing used for Latin eyebrows does not suit Arabic script. */
 html[dir="rtl"] .lang ul { inset-inline-start: 0; inset-inline-end: auto; }
-/* The Latin "Language" label reads badly once the header mirrors, so the
-   pill shows only the current language name on RTL pages. */
-html[dir="rtl"] .lang-label { display: none; }
 html[dir="rtl"] .mv-meta,
 html[dir="rtl"] .mv-eyebrow,
 html[dir="rtl"] .ns-eyebrow,

@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northstar Advisory — concept business landing page</title>
-<meta name="description" content="Concept project: a responsive business landing page for a fictional operations consultancy.">
+<title>Northstar Advisory — コンセプトの企業向けランディングページ</title>
+<meta name="description" content="コンセプトプロジェクト：架空のオペレーションコンサルティング会社のための、レスポンシブな企業向けランディングページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="northstar.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/northstar.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/northstar.ar.html">
@@ -24,19 +29,19 @@
 <link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/northstar.html">
 </head>
 <body>
-<div class="concept-note">Self-initiated concept project · fictional brand, not a real client</div>
+<div class="concept-note">自主制作のコンセプトプロジェクト · 架空のブランドで、実在のクライアントではありません</div>
 
 <header class="ns-header">
   <a class="ns-brand" href="index.html"><span class="ns-mark">N</span> Northstar Advisory</a>
   <nav class="ns-nav" id="ns-nav">
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#results">Results</a>
-    <a class="ns-cta" href="#book">Book a call</a>
+    <a href="#services">サービス</a>
+    <a href="#process">プロセス</a>
+    <a href="#results">成果</a>
+    <a class="ns-cta" href="#book">相談を予約</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="言語">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">日本語</span></summary>
+      <summary><span class="lang-current">日本語</span></summary>
       <ul>
       <li><a href="northstar.html" lang="en" hreflang="en">English</a></li>
       <li><a href="northstar.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -52,86 +57,86 @@
       </ul>
     </details>
   </nav>
-  <button class="ns-toggle" id="ns-toggle" aria-expanded="false" aria-controls="ns-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="ns-toggle" id="ns-toggle" aria-expanded="false" aria-controls="ns-nav" data-open-label="メニューを開く" data-close-label="メニューを閉じる" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 </header>
 
 <main>
   <section class="ns-hero">
     <div class="ns-hero-copy">
-      <p class="ns-eyebrow">Operations consulting for growing teams</p>
-      <h1>Your team is growing faster than the systems behind it.</h1>
-      <p class="ns-lead">We map how work actually moves through your company, remove the bottlenecks that slow it down, and leave you with processes your team can run without us.</p>
+      <p class="ns-eyebrow">成長するチームのためのオペレーションコンサルティング</p>
+      <h1>チームの成長に、それを支える仕組みが追いついていません。</h1>
+      <p class="ns-lead">仕事が社内で実際にどう流れているかを可視化し、それを遅らせているボトルネックを取り除き、私たちがいなくてもチームで回せるプロセスを残します。</p>
       <div class="ns-actions">
-        <a class="ns-btn ns-btn-solid" href="#book">Book a 30-minute call</a>
-        <a class="ns-btn ns-btn-line" href="#services">See how we work</a>
+        <a class="ns-btn ns-btn-solid" href="#book">30分の相談を予約</a>
+        <a class="ns-btn ns-btn-line" href="#services">進め方を見る</a>
       </div>
       <ul class="ns-stats">
-        <li><strong>120+</strong><span>teams advised</span></li>
-        <li><strong>18%</strong><span>average margin lift</span></li>
-        <li><strong>6 wks</strong><span>typical engagement</span></li>
+        <li><strong>120+</strong><span>支援したチーム</span></li>
+        <li><strong>18%</strong><span>平均マージン改善</span></li>
+        <li><strong>6週</strong><span>標準的な支援期間</span></li>
       </ul>
     </div>
     <div class="ns-hero-panel" aria-hidden="true">
       <div class="ns-panel-head"><span></span><span></span><span></span></div>
-      <div class="ns-panel-row"><div class="ns-bar" style="--w:62%"></div><span>Discovery</span></div>
-      <div class="ns-panel-row"><div class="ns-bar" style="--w:48%"></div><span>Redesign</span></div>
-      <div class="ns-panel-row"><div class="ns-bar" style="--w:74%"></div><span>Rollout</span></div>
-      <div class="ns-panel-foot">Quarterly operating review</div>
+      <div class="ns-panel-row"><div class="ns-bar" style="--w:62%"></div><span>現状把握</span></div>
+      <div class="ns-panel-row"><div class="ns-bar" style="--w:48%"></div><span>再設計</span></div>
+      <div class="ns-panel-row"><div class="ns-bar" style="--w:74%"></div><span>展開支援</span></div>
+      <div class="ns-panel-foot">四半期オペレーションレビュー</div>
     </div>
   </section>
 
   <section class="ns-services" id="services">
-    <h2>Where we usually start</h2>
+    <h2>まずはここから始めます</h2>
     <div class="ns-grid">
       <article class="ns-card">
         <span class="ns-icon" aria-hidden="true">01</span>
-        <h3>Process mapping</h3>
-        <p>We sit with each team, write down how work really moves today, and find the handoffs where things stall.</p>
-        <ul><li>Workflow audit</li><li>Ownership map</li><li>Bottleneck report</li></ul>
+        <h3>プロセスの可視化</h3>
+        <p>各チームに同席し、いま仕事が実際にどう流れているかを書き出して、滞りが起きる受け渡しの箇所を特定します。</p>
+        <ul><li>ワークフロー監査</li><li>担当範囲マップ</li><li>ボトルネック報告</li></ul>
       </article>
       <article class="ns-card">
         <span class="ns-icon" aria-hidden="true">02</span>
-        <h3>Operating design</h3>
-        <p>A simpler set of steps, roles and checkpoints that fits the size you are now, not the size you were two years ago.</p>
-        <ul><li>Role definitions</li><li>Meeting structure</li><li>Decision rights</li></ul>
+        <h3>オペレーティング設計</h3>
+        <p>現在の規模に合った、よりシンプルな手順・役割・チェックポイント。2年前の規模に合わせたものではありません。</p>
+        <ul><li>役割の定義</li><li>会議体の設計</li><li>意思決定の権限</li></ul>
       </article>
       <article class="ns-card">
         <span class="ns-icon" aria-hidden="true">03</span>
-        <h3>Rollout support</h3>
-        <p>We stay for the first six weeks of change, train the team and hand over documentation that outlives the project.</p>
-        <ul><li>Team training</li><li>Playbooks</li><li>Weekly reviews</li></ul>
+        <h3>展開の支援</h3>
+        <p>変化の最初の6週間は伴走し、チームをトレーニングし、プロジェクトが終わったあとも残るドキュメントを引き渡します。</p>
+        <ul><li>チーム研修</li><li>プレイブック</li><li>週次レビュー</li></ul>
       </article>
     </div>
   </section>
 
   <section class="ns-process" id="process">
     <div class="ns-process-copy">
-      <h2>A short, fixed-scope engagement</h2>
-      <p>Most projects run six weeks. You know the cost, the deliverables and the end date before we start.</p>
+      <h2>短期間・範囲固定の支援</h2>
+      <p>ほとんどのプロジェクトは6週間です。費用、成果物、終了日は開始前にすべて確定します。</p>
     </div>
     <ol class="ns-steps">
-      <li><span>Week 1–2</span><h3>Listen and map</h3><p>Interviews with every team that touches the work, plus a written map of the current process.</p></li>
-      <li><span>Week 3–4</span><h3>Design the change</h3><p>A proposed operating model with clear trade-offs, reviewed with your leads before anything changes.</p></li>
-      <li><span>Week 5–6</span><h3>Run it with you</h3><p>We roll it out alongside your team, fix what breaks and leave the playbooks behind.</p></li>
+      <li><span>1〜2週目</span><h3>ヒアリングと可視化</h3><p>その仕事に関わるすべてのチームにヒアリングし、現行プロセスのマップを文書でまとめます。</p></li>
+      <li><span>3〜4週目</span><h3>変革の設計</h3><p>トレードオフを明示したオペレーティングモデル案をつくり、何かを変える前に責任者とレビューします。</p></li>
+      <li><span>5〜6週目</span><h3>一緒に運用する</h3><p>チームと並走して展開し、うまくいかない点を直し、プレイブックを残します。</p></li>
     </ol>
   </section>
 
   <section class="ns-quote" id="results">
     <blockquote>
-      "We stopped guessing where the delay came from. Two months later the same team ships twice the work without anyone working later."
-      <cite>Operations lead, 60-person software company</cite>
+      「遅れがどこから来ているのか、もう推測しなくてよくなりました。2か月後、同じチームが誰も残業せずに2倍の成果を出しています。」
+      <cite>従業員60名のソフトウェア企業のオペレーション責任者</cite>
     </blockquote>
   </section>
 
   <section class="ns-book" id="book">
-    <h2>Start with a conversation</h2>
-    <p>Tell us what has changed in the last year and where it hurts most. If we are not the right fit, we will say so on the call.</p>
-    <a class="ns-btn ns-btn-solid" href="index.html">Back to the portfolio</a>
+    <h2>まずは話すことから</h2>
+    <p>この1年で何が変わり、どこが最もつらいのかをお聞かせください。私たちが適任でなければ、その場でそうお伝えします。</p>
+    <a class="ns-btn ns-btn-solid" href="index.html">ポートフォリオに戻る</a>
   </section>
 </main>
 
 <footer class="ns-footer">
-  <p><strong>Concept project.</strong> Northstar Advisory is a fictional company created to demonstrate front-end layout, responsive design and typography. No real client work is shown. Built by Gerges Shehata with HTML and CSS.</p>
+  <p><strong>コンセプトプロジェクト。</strong>Northstar Advisory は、フロントエンドのレイアウト、レスポンシブデザイン、タイポグラフィを示すために制作した架空の企業です。実際のクライアントワークは含まれていません。Gerges Shehata が HTML と CSS で制作しました。</p>
 </footer>
 <script src="nav.js"></script>
 <script>

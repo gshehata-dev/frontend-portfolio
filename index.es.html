@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerges Shehata — Front-End Developer</title>
-<meta name="description" content="Front-end developer building clean, responsive websites with HTML, CSS and JavaScript.">
+<title>Gerges Shehata — Desarrollador front-end</title>
+<meta name="description" content="Desarrollador front-end de sitios web limpios y adaptables con HTML, CSS y JavaScript.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/index.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/index.ar.html">
@@ -30,13 +35,13 @@
     <span class="brand-name">Gerges Shehata</span>
   </a>
   <nav class="site-nav" id="site-nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#work">Trabajos</a>
+    <a href="#about">Sobre mí</a>
+    <a href="#contact">Contacto</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="Idioma">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">Español</span></summary>
+      <summary><span class="lang-current">Español</span></summary>
       <ul>
       <li><a href="index.html" lang="en" hreflang="en">English</a></li>
       <li><a href="index.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -52,27 +57,27 @@
       </ul>
     </details>
   </nav>
-  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-open-label="Abrir menú" data-close-label="Cerrar menú" aria-label="Abrir menú">
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <main>
   <section class="hero">
-    <p class="eyebrow">Front-end developer · Cairo, Egypt</p>
-    <h1>Clean, responsive websites built with <em>HTML, CSS</em> and <em>JavaScript</em>.</h1>
-    <p class="lead">I turn ideas into fast, accessible pages that look right on every screen size: landing pages, business sites and personal portfolios. No page builders, no bloated templates, just hand-written front-end code.</p>
+    <p class="eyebrow">Desarrollador front-end · El Cairo, Egipto</p>
+    <h1>Sitios web limpios y adaptables, hechos con <em>HTML, CSS</em> y <em>JavaScript</em>.</h1>
+    <p class="lead">Convierto ideas en páginas rápidas y accesibles que se ven bien en cualquier tamaño de pantalla: landing pages, sitios de empresa y portafolios personales. Sin constructores de páginas ni plantillas infladas: solo código front-end escrito a mano.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#work">See the work</a>
-      <a class="btn btn-ghost" href="#about">How I work</a>
+      <a class="btn btn-primary" href="#work">Ver los proyectos</a>
+      <a class="btn btn-ghost" href="#about">Cómo trabajo</a>
     </div>
-    <p class="fine-print">All three projects below are self-initiated concept pieces, not paid client work.</p>
+    <p class="fine-print">Los tres proyectos de abajo son conceptos propios: no son trabajos pagados por ningún cliente.</p>
   </section>
 
   <section class="work" id="work">
     <div class="section-head">
-      <h2>Selected work</h2>
-      <p>Three concept projects, each written from scratch in HTML and CSS with a small amount of JavaScript for interaction.</p>
+      <h2>Trabajos seleccionados</h2>
+      <p>Tres proyectos conceptuales, cada uno escrito desde cero en HTML y CSS, con un poco de JavaScript para la interacción.</p>
     </div>
 
     <div class="work-grid">
@@ -84,10 +89,10 @@
           <div class="thumb-row"><span></span><span></span><span></span></div>
         </div>
         <div class="card-body">
-          <span class="tag">Business landing page</span>
+          <span class="tag">Landing page de empresa</span>
           <h3>Northstar Advisory</h3>
-          <p>A conversion-focused landing page for a fictional operations consultancy: hero, service cards, process steps and a closing call to action.</p>
-          <span class="card-link">View project <span aria-hidden="true">→</span></span>
+          <p>Una landing page centrada en la conversión para una consultora de operaciones ficticia: hero, tarjetas de servicios, pasos del proceso y un cierre con llamada a la acción.</p>
+          <span class="card-link">Ver proyecto <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
@@ -97,10 +102,10 @@
           <div class="thumb-mira-grid"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="card-body">
-          <span class="tag">Personal portfolio</span>
+          <span class="tag">Portafolio personal</span>
           <h3>Mira Vale</h3>
-          <p>An editorial portfolio for a fictional illustrator: large display type, an asymmetric work grid and a quiet, warm colour palette.</p>
-          <span class="card-link">View project <span aria-hidden="true">→</span></span>
+          <p>Un portafolio editorial para una ilustradora ficticia: tipografía de gran tamaño, una retícula de trabajos asimétrica y una paleta cálida y silenciosa.</p>
+          <span class="card-link">Ver proyecto <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
@@ -111,10 +116,10 @@
           <div class="thumb-levelup-pills"><span></span><span></span></div>
         </div>
         <div class="card-body">
-          <span class="tag">Gaming community site</span>
+          <span class="tag">Sitio de comunidad gamer</span>
           <h3>LevelUp Arena</h3>
-          <p>A dark, high-contrast site for a fictional gaming community, with a tournament board, stat cards and a responsive navigation menu.</p>
-          <span class="card-link">View project <span aria-hidden="true">→</span></span>
+          <p>Un sitio oscuro y de alto contraste para una comunidad gamer ficticia, con un tablero de torneos, tarjetas de estadísticas y un menú de navegación adaptable.</p>
+          <span class="card-link">Ver proyecto <span aria-hidden="true">→</span></span>
         </div>
       </a>
     </div>
@@ -122,47 +127,47 @@
 
   <section class="about" id="about">
     <div class="about-text">
-      <h2>About</h2>
-      <p>I build the front end: the part of a website people actually see and use. That means semantic HTML, modern CSS layout (flexbox and grid), responsive breakpoints, and plain JavaScript for menus, filters and small interactions.</p>
-      <p>I work from a written brief, share progress as I go, and test every page on desktop and mobile before handing it over. If something is outside what I can do well, I say so before the project starts rather than after.</p>
-      <h3>How I work</h3>
+      <h2>Sobre mí</h2>
+      <p>Construyo el front-end: la parte del sitio que la gente ve y usa de verdad. Eso significa HTML semántico, maquetación CSS moderna (flexbox y grid), breakpoints adaptables y JavaScript sin librerías para menús, filtros y pequeñas interacciones.</p>
+      <p>Trabajo a partir de un brief escrito, comparto avances sobre la marcha y pruebo cada página en computadora y celular antes de entregarla. Si algo queda fuera de lo que sé hacer bien, lo digo antes de empezar el proyecto, no después.</p>
+      <h3>Cómo trabajo</h3>
       <ul class="checklist">
-        <li>One clear scope agreed before the first line of code</li>
-        <li>Responsive layouts tested at phone, tablet and desktop widths</li>
-        <li>Organised, commented code the next developer can read</li>
-        <li>Delivery through a repository or a zipped folder, your choice</li>
+        <li>Un alcance claro acordado antes de la primera línea de código</li>
+        <li>Diseños adaptables probados en celular, tablet y computadora</li>
+        <li>Código ordenado y comentado que el siguiente desarrollador puede leer</li>
+        <li>Entrega mediante repositorio o carpeta comprimida, como prefieras</li>
       </ul>
     </div>
     <aside class="about-side">
-      <h3>Tools I use</h3>
+      <h3>Herramientas que uso</h3>
       <ul class="chips">
         <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Flexbox</li><li>CSS Grid</li>
-        <li>Responsive design</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
-        <li>Figma (handoff)</li><li>Chrome DevTools</li>
+        <li>Diseño adaptable</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
+        <li>Figma (traspaso de diseño)</li><li>Chrome DevTools</li>
       </ul>
-      <h3>What I can build</h3>
+      <h3>Qué puedo construir</h3>
       <ul class="plain-list">
-        <li>Business and service landing pages</li>
-        <li>Personal and portfolio websites</li>
-        <li>Website redesigns and layout fixes</li>
-        <li>Interactive components in JavaScript</li>
+        <li>Landing pages de empresas y servicios</li>
+        <li>Sitios personales y portafolios</li>
+        <li>Rediseños de sitios y arreglos de maquetación</li>
+        <li>Componentes interactivos en JavaScript</li>
       </ul>
     </aside>
   </section>
 
   <section class="contact" id="contact">
-    <h2>Let's build something</h2>
-    <p>Available for freelance front-end work, roughly 20 to 30 hours a week. Open any of the three samples below to see how I work: scope first, then the pages, then a mobile pass.</p>
+    <h2>Construyamos algo</h2>
+    <p>Disponible para trabajo freelance de front-end, unas 20 o 30 horas por semana. Abre cualquiera de las tres muestras para ver cómo trabajo: primero el alcance, después las páginas y al final una pasada por celular.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#work">See the three projects</a>
-      <a class="btn btn-ghost" href="northstar.html">Start with a sample</a>
+      <a class="btn btn-primary" href="#work">Ver los tres proyectos</a>
+      <a class="btn btn-ghost" href="northstar.html">Empezar por una muestra</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p><strong>Note on the work:</strong> Northstar Advisory, Mira Vale and LevelUp Arena are self-initiated concept projects. The brands, copy and logos are fictional and were created to demonstrate front-end work; they are not paid client projects.</p>
-  <p class="copyright">© 2026 Gerges Shehata. Built by hand with HTML, CSS and JavaScript.</p>
+  <p><strong>Nota sobre los trabajos:</strong> Northstar Advisory, Mira Vale y LevelUp Arena son proyectos conceptuales propios. Las marcas, los textos y los logos son ficticios y se crearon para mostrar trabajo de front-end; no son encargos pagados por clientes.</p>
+  <p class="copyright">© 2026 Gerges Shehata. Hecho a mano con HTML, CSS y JavaScript.</p>
 </footer>
 <script src="nav.js"></script>
 </body>

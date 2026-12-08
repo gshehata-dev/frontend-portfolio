@@ -1,0 +1,63 @@
+/* ==========================================================================
+   ja-additions.css · Japanese (ja) typography
+   Apply after style.css, northstar.css, mira.css and levelup.css.
+   Selectors are scoped with :lang(ja), so the same file can be loaded globally
+   without touching any English page.
+   ========================================================================== */
+
+/* Body: CJK gothic after Inter, roomier leading. */
+:lang(ja) body {
+  font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+  line-height: 1.75;
+}
+
+/* Headings: Instrument Serif has no CJK glyphs, so name a Japanese mincho next
+   in line. word-break: auto-phrase uses the browser's Japanese phrase
+   dictionary and stops mid-phrase breaks such as 追いついて. Browsers that do
+   not support it ignore the declaration and fall back to normal CJK breaking. */
+:lang(ja) h1,
+:lang(ja) h2,
+:lang(ja) h3 {
+  font-family: "Instrument Serif", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  letter-spacing: 0;
+  line-height: 1.32;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+/* levelup.html is a gothic/sans design, so it keeps a CJK sans (higher
+   specificity than the rule above). */
+:lang(ja) .lu-hero h1,
+:lang(ja) .lu-tournaments h2,
+:lang(ja) .lu-roster h2,
+:lang(ja) .lu-community h2,
+:lang(ja) .lu-join h2,
+:lang(ja) .lu-info h3,
+:lang(ja) .lu-card h3 {
+  font-family: "Space Grotesk", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.32;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+/* Headlines: ~12% smaller than the Latin sizes, and max-width in em instead of
+   ch (14ch was only ~8 characters wide, which orphaned れ。 onto a third line). */
+:lang(ja) .hero h1    { font-size: clamp(2rem,   4.6vw, 3.4rem); max-width: 16em; }
+:lang(ja) .ns-hero h1 { font-size: clamp(1.9rem, 4vw,   2.9rem); max-width: 15em; }
+:lang(ja) .mv-hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.9rem); max-width: 13em; }
+:lang(ja) .lu-hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); max-width: 12em; }
+
+/* Synthetic italic on kana/kanji looks like a skew, not a typeface. */
+:lang(ja) .mv-hero h1 em { font-style: normal; }
+
+/* Micro-labels that held English uppercase. */
+:lang(ja) :is(.eyebrow, .tag, .concept-note, .ns-eyebrow, .ns-panel-foot,
+              .ns-steps span, .mv-concept, .mv-meta, .lu-concept,
+              .lu-eyebrow, .lu-date span, .lu-prize span,
+              .about-text h3, .about-side h3) {
+  letter-spacing: .04em;
+}
+
+/* Pull quote: 1.35 was tight for CJK. */
+:lang(ja) blockquote { line-height: 1.7; }

@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Northstar Advisory — concept business landing page</title>
-<meta name="description" content="Concept project: a responsive business landing page for a fictional operations consultancy.">
+<title>Northstar Advisory — कॉन्सेप्ट बिज़नेस लैंडिंग पेज</title>
+<meta name="description" content="कॉन्सेप्ट प्रोजेक्ट: एक काल्पनिक ऑपरेशंस कंसल्टेंसी के लिए रेस्पॉन्सिव बिज़नेस लैंडिंग पेज।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="northstar.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/northstar.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/northstar.ar.html">
@@ -24,19 +29,19 @@
 <link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/northstar.html">
 </head>
 <body>
-<div class="concept-note">Self-initiated concept project · fictional brand, not a real client</div>
+<div class="concept-note">अपने दम पर बनाया गया कॉन्सेप्ट प्रोजेक्ट · काल्पनिक ब्रांड, कोई असली क्लाइंट नहीं</div>
 
 <header class="ns-header">
   <a class="ns-brand" href="index.html"><span class="ns-mark">N</span> Northstar Advisory</a>
   <nav class="ns-nav" id="ns-nav">
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#results">Results</a>
-    <a class="ns-cta" href="#book">Book a call</a>
+    <a href="#services">सेवाएँ</a>
+    <a href="#process">प्रोसेस</a>
+    <a href="#results">नतीजे</a>
+    <a class="ns-cta" href="#book">कॉल बुक करें</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="भाषा">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">हिन्दी</span></summary>
+      <summary><span class="lang-current">हिन्दी</span></summary>
       <ul>
       <li><a href="northstar.html" lang="en" hreflang="en">English</a></li>
       <li><a href="northstar.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -52,86 +57,86 @@
       </ul>
     </details>
   </nav>
-  <button class="ns-toggle" id="ns-toggle" aria-expanded="false" aria-controls="ns-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="ns-toggle" id="ns-toggle" aria-expanded="false" aria-controls="ns-nav" data-open-label="मेन्यू खोलें" data-close-label="मेन्यू बंद करें" aria-label="मेन्यू खोलें"><span></span><span></span><span></span></button>
 </header>
 
 <main>
   <section class="ns-hero">
     <div class="ns-hero-copy">
-      <p class="ns-eyebrow">Operations consulting for growing teams</p>
-      <h1>Your team is growing faster than the systems behind it.</h1>
-      <p class="ns-lead">We map how work actually moves through your company, remove the bottlenecks that slow it down, and leave you with processes your team can run without us.</p>
+      <p class="ns-eyebrow">बढ़ती टीमों के लिए ऑपरेशंस कंसल्टिंग</p>
+      <h1>आपकी टीम उन सिस्टम्स से तेज़ बढ़ रही है जो उसे सँभालते हैं।</h1>
+      <p class="ns-lead">हम देखते हैं कि काम असल में आपकी कंपनी में कैसे चलता है, उसे धीमा करने वाली अड़चनें हटाते हैं, और ऐसी प्रोसेस छोड़कर जाते हैं जिन्हें आपकी टीम हमारे बिना चला सके।</p>
       <div class="ns-actions">
-        <a class="ns-btn ns-btn-solid" href="#book">Book a 30-minute call</a>
-        <a class="ns-btn ns-btn-line" href="#services">See how we work</a>
+        <a class="ns-btn ns-btn-solid" href="#book">30 मिनट की कॉल बुक करें</a>
+        <a class="ns-btn ns-btn-line" href="#services">हमारा तरीक़ा देखें</a>
       </div>
       <ul class="ns-stats">
-        <li><strong>120+</strong><span>teams advised</span></li>
-        <li><strong>18%</strong><span>average margin lift</span></li>
-        <li><strong>6 wks</strong><span>typical engagement</span></li>
+        <li><strong>120+</strong><span>टीमों को सलाह दी</span></li>
+        <li><strong>18%</strong><span>औसत मार्जिन बढ़त</span></li>
+        <li><strong>6 हफ़्ते</strong><span>आम तौर पर इतना वक़्त</span></li>
       </ul>
     </div>
     <div class="ns-hero-panel" aria-hidden="true">
       <div class="ns-panel-head"><span></span><span></span><span></span></div>
-      <div class="ns-panel-row"><div class="ns-bar" style="--w:62%"></div><span>Discovery</span></div>
-      <div class="ns-panel-row"><div class="ns-bar" style="--w:48%"></div><span>Redesign</span></div>
-      <div class="ns-panel-row"><div class="ns-bar" style="--w:74%"></div><span>Rollout</span></div>
-      <div class="ns-panel-foot">Quarterly operating review</div>
+      <div class="ns-panel-row"><div class="ns-bar" style="--w:62%"></div><span>डिस्कवरी</span></div>
+      <div class="ns-panel-row"><div class="ns-bar" style="--w:48%"></div><span>नया डिज़ाइन</span></div>
+      <div class="ns-panel-row"><div class="ns-bar" style="--w:74%"></div><span>रोलआउट</span></div>
+      <div class="ns-panel-foot">हर तिमाही ऑपरेटिंग समीक्षा</div>
     </div>
   </section>
 
   <section class="ns-services" id="services">
-    <h2>Where we usually start</h2>
+    <h2>हम आम तौर पर कहाँ से शुरू करते हैं</h2>
     <div class="ns-grid">
       <article class="ns-card">
         <span class="ns-icon" aria-hidden="true">01</span>
-        <h3>Process mapping</h3>
-        <p>We sit with each team, write down how work really moves today, and find the handoffs where things stall.</p>
-        <ul><li>Workflow audit</li><li>Ownership map</li><li>Bottleneck report</li></ul>
+        <h3>प्रोसेस मैपिंग</h3>
+        <p>हम हर टीम के साथ बैठते हैं, लिखते हैं कि आज काम असल में कैसे आगे बढ़ता है, और वे हैंडऑफ़ ढूँढ़ते हैं जहाँ सब अटकता है।</p>
+        <ul><li>वर्कफ़्लो ऑडिट</li><li>ज़िम्मेदारी का नक्शा</li><li>अड़चनों की रिपोर्ट</li></ul>
       </article>
       <article class="ns-card">
         <span class="ns-icon" aria-hidden="true">02</span>
-        <h3>Operating design</h3>
-        <p>A simpler set of steps, roles and checkpoints that fits the size you are now, not the size you were two years ago.</p>
-        <ul><li>Role definitions</li><li>Meeting structure</li><li>Decision rights</li></ul>
+        <h3>ऑपरेटिंग डिज़ाइन</h3>
+        <p>कदम, भूमिकाएँ और चेकपॉइंट का एक सरल ढाँचा, जो आपके आज के साइज़ पर बैठे, दो साल पहले के साइज़ पर नहीं।</p>
+        <ul><li>भूमिकाओं की परिभाषा</li><li>मीटिंग का ढाँचा</li><li>फ़ैसले लेने का अधिकार</li></ul>
       </article>
       <article class="ns-card">
         <span class="ns-icon" aria-hidden="true">03</span>
-        <h3>Rollout support</h3>
-        <p>We stay for the first six weeks of change, train the team and hand over documentation that outlives the project.</p>
-        <ul><li>Team training</li><li>Playbooks</li><li>Weekly reviews</li></ul>
+        <h3>रोलआउट सपोर्ट</h3>
+        <p>बदलाव के पहले छह हफ़्ते हम साथ रहते हैं, टीम को ट्रेन करते हैं और ऐसा डॉक्युमेंटेशन सौंपते हैं जो प्रोजेक्ट ख़त्म होने के बाद भी काम आए।</p>
+        <ul><li>टीम ट्रेनिंग</li><li>प्लेबुक</li><li>हर हफ़्ते समीक्षा</li></ul>
       </article>
     </div>
   </section>
 
   <section class="ns-process" id="process">
     <div class="ns-process-copy">
-      <h2>A short, fixed-scope engagement</h2>
-      <p>Most projects run six weeks. You know the cost, the deliverables and the end date before we start.</p>
+      <h2>छोटा और तय स्कोप वाला काम</h2>
+      <p>ज़्यादातर प्रोजेक्ट छह हफ़्ते चलते हैं। शुरू होने से पहले आपको लागत, डिलीवरेबल और ख़त्म होने की तारीख़ पता होती है।</p>
     </div>
     <ol class="ns-steps">
-      <li><span>Week 1–2</span><h3>Listen and map</h3><p>Interviews with every team that touches the work, plus a written map of the current process.</p></li>
-      <li><span>Week 3–4</span><h3>Design the change</h3><p>A proposed operating model with clear trade-offs, reviewed with your leads before anything changes.</p></li>
-      <li><span>Week 5–6</span><h3>Run it with you</h3><p>We roll it out alongside your team, fix what breaks and leave the playbooks behind.</p></li>
+      <li><span>हफ़्ता 1–2</span><h3>सुनना और नक्शा बनाना</h3><p>हर उस टीम से बातचीत जो इस काम से जुड़ी है, साथ में मौजूदा प्रोसेस का लिखित नक्शा।</p></li>
+      <li><span>हफ़्ता 3–4</span><h3>बदलाव का डिज़ाइन</h3><p>साफ़ ट्रेड-ऑफ़ के साथ एक सुझाया हुआ ऑपरेटिंग मॉडल, जिसे कुछ भी बदलने से पहले आपके लीड्स के साथ देखा जाता है।</p></li>
+      <li><span>हफ़्ता 5–6</span><h3>आपके साथ लागू करना</h3><p>हम आपकी टीम के साथ इसे लागू करते हैं, जो टूटे उसे ठीक करते हैं, और प्लेबुक पीछे छोड़ जाते हैं।</p></li>
     </ol>
   </section>
 
   <section class="ns-quote" id="results">
     <blockquote>
-      "We stopped guessing where the delay came from. Two months later the same team ships twice the work without anyone working later."
-      <cite>Operations lead, 60-person software company</cite>
+      "हमने अंदाज़ा लगाना बंद कर दिया कि देरी कहाँ से आ रही है। दो महीने बाद वही टीम दुगना काम निपटा रही है, और किसी को देर तक बैठना नहीं पड़ता।"
+      <cite>ऑपरेशंस लीड, 60 लोगों की सॉफ़्टवेयर कंपनी</cite>
     </blockquote>
   </section>
 
   <section class="ns-book" id="book">
-    <h2>Start with a conversation</h2>
-    <p>Tell us what has changed in the last year and where it hurts most. If we are not the right fit, we will say so on the call.</p>
-    <a class="ns-btn ns-btn-solid" href="index.html">Back to the portfolio</a>
+    <h2>बातचीत से शुरुआत करें</h2>
+    <p>बताइए पिछले साल क्या बदला और कहाँ सबसे ज़्यादा दिक़्क़त है। अगर हम सही फ़िट नहीं हैं, तो कॉल पर साफ़ बता देंगे।</p>
+    <a class="ns-btn ns-btn-solid" href="index.html">पोर्टफ़ोलियो पर वापस</a>
   </section>
 </main>
 
 <footer class="ns-footer">
-  <p><strong>Concept project.</strong> Northstar Advisory is a fictional company created to demonstrate front-end layout, responsive design and typography. No real client work is shown. Built by Gerges Shehata with HTML and CSS.</p>
+  <p><strong>कॉन्सेप्ट प्रोजेक्ट।</strong> Northstar Advisory एक काल्पनिक कंपनी है, जो फ़्रंट-एंड लेआउट, रेस्पॉन्सिव डिज़ाइन और टाइपोग्राफ़ी दिखाने के लिए बनाई गई है। यहाँ कोई असली क्लाइंट का काम नहीं दिखाया गया। Gerges Shehata ने इसे HTML और CSS से बनाया है।</p>
 </footer>
 <script src="nav.js"></script>
 <script>

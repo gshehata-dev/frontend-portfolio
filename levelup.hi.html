@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LevelUp Arena — concept gaming community site</title>
-<meta name="description" content="Concept project: a dark, high-contrast site for a fictional gaming community.">
+<title>LevelUp Arena — कॉन्सेप्ट गेमिंग कम्युनिटी साइट</title>
+<meta name="description" content="कॉन्सेप्ट प्रोजेक्ट: एक काल्पनिक गेमिंग कम्युनिटी के लिए डार्क, हाई-कॉन्ट्रास्ट साइट।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="levelup.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
 <link rel="stylesheet" href="lang.css">
 <link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/levelup.html">
 <link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/levelup.ar.html">
@@ -24,19 +29,19 @@
 <link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/levelup.html">
 </head>
 <body>
-<div class="lu-concept">Self-initiated concept project · fictional community, not a real client</div>
+<div class="lu-concept">अपने दम पर बनाया गया कॉन्सेप्ट प्रोजेक्ट · काल्पनिक कम्युनिटी, कोई असली क्लाइंट नहीं</div>
 
 <header class="lu-header">
   <a class="lu-brand" href="index.html"><span class="lu-bolt" aria-hidden="true">▲</span> LEVELUP<span>ARENA</span></a>
   <nav class="lu-nav" id="lu-nav">
-    <a href="#tournaments">Tournaments</a>
-    <a href="#roster">Roster</a>
-    <a href="#community">Community</a>
-    <a class="lu-cta" href="#join">Join the server</a>
+    <a href="#tournaments">टूर्नामेंट</a>
+    <a href="#roster">खिलाड़ी</a>
+    <a href="#community">कम्युनिटी</a>
+    <a class="lu-cta" href="#join">सर्वर से जुड़ें</a>
   </nav>
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="भाषा">
     <details>
-      <summary><span class="lang-label">Language</span> <span class="lang-current">हिन्दी</span></summary>
+      <summary><span class="lang-current">हिन्दी</span></summary>
       <ul>
       <li><a href="levelup.html" lang="en" hreflang="en">English</a></li>
       <li><a href="levelup.ar.html" lang="ar" hreflang="ar">العربية</a></li>
@@ -52,84 +57,84 @@
       </ul>
     </details>
   </nav>
-  <button class="lu-toggle" id="lu-toggle" aria-expanded="false" aria-controls="lu-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="lu-toggle" id="lu-toggle" aria-expanded="false" aria-controls="lu-nav" data-open-label="मेन्यू खोलें" data-close-label="मेन्यू बंद करें" aria-label="मेन्यू खोलें"><span></span><span></span><span></span></button>
 </header>
 
 <main>
   <section class="lu-hero">
     <div class="lu-glow" aria-hidden="true"></div>
-    <p class="lu-eyebrow">Season 4 · registration open</p>
-    <h1>Play harder.<br>Climb faster.</h1>
-    <p class="lu-lead">A competitive community for players who take the game seriously but not themselves. Weekly brackets, coaching nights and a ladder that actually means something.</p>
+    <p class="lu-eyebrow">सीज़न 4 · रजिस्ट्रेशन खुला है</p>
+    <h1>और ज़ोर से खेलो।<br>और तेज़ी से चढ़ो।</h1>
+    <p class="lu-lead">ऐसे खिलाड़ियों की प्रतिस्पर्धी कम्युनिटी जो गेम को गंभीरता से लेते हैं, ख़ुद को नहीं। हर हफ़्ते ब्रैकेट, कोचिंग की रातें और एक ऐसी लैडर जिसका सच में मतलब है।</p>
     <div class="lu-actions">
-      <a class="lu-btn" href="#join">Create your profile</a>
-      <a class="lu-btn ghost" href="#tournaments">This week's bracket</a>
+      <a class="lu-btn" href="#join">अपनी प्रोफ़ाइल बनाएँ</a>
+      <a class="lu-btn ghost" href="#tournaments">इस हफ़्ते का ब्रैकेट</a>
     </div>
     <ul class="lu-stats">
-      <li><strong>14.2k</strong><span>active players</span></li>
-      <li><strong>320</strong><span>matches this week</span></li>
-      <li><strong>$4,800</strong><span>season prize pool</span></li>
+      <li><strong>14.2k</strong><span>सक्रिय खिलाड़ी</span></li>
+      <li><strong>320</strong><span>इस हफ़्ते के मैच</span></li>
+      <li><strong>$4,800</strong><span>सीज़न का इनाम</span></li>
     </ul>
   </section>
 
   <section class="lu-tournaments" id="tournaments">
     <div class="lu-section-head">
-      <h2>Upcoming tournaments</h2>
-      <p>Free entry, open brackets, best of three until the final.</p>
+      <h2>आने वाले टूर्नामेंट</h2>
+      <p>एंट्री मुफ़्त, ब्रैकेट खुले, फ़ाइनल तक बेस्ट ऑफ़ थ्री।</p>
     </div>
     <ul class="lu-list">
       <li>
-        <div class="lu-date"><strong>12</strong><span>DEC</span></div>
-        <div class="lu-info"><h3>Winter Clash · 5v5</h3><p>Tactical shooter bracket · 32 teams · casters on the main channel</p></div>
-        <div class="lu-prize"><span>Prize</span><strong>$1,200</strong></div>
-        <a class="lu-row-btn" href="#join">Register</a>
+        <div class="lu-date"><strong>12</strong><span>दिस</span></div>
+        <div class="lu-info"><h3>विंटर क्लैश · 5v5</h3><p>टैक्टिकल शूटर ब्रैकेट · 32 टीमें · मेन चैनल पर कमेंट्री</p></div>
+        <div class="lu-prize"><span>इनाम</span><strong>$1,200</strong></div>
+        <a class="lu-row-btn" href="#join">रजिस्टर करें</a>
       </li>
       <li>
-        <div class="lu-date"><strong>15</strong><span>DEC</span></div>
-        <div class="lu-info"><h3>Ladder Reset Night</h3><p>Solo ladder · open queue · coaching stream afterwards</p></div>
-        <div class="lu-prize"><span>Prize</span><strong>Rank points</strong></div>
-        <a class="lu-row-btn" href="#join">Register</a>
+        <div class="lu-date"><strong>15</strong><span>दिस</span></div>
+        <div class="lu-info"><h3>लैडर रीसेट नाइट</h3><p>सोलो लैडर · खुली क्यू · बाद में कोचिंग स्ट्रीम</p></div>
+        <div class="lu-prize"><span>इनाम</span><strong>रैंक पॉइंट्स</strong></div>
+        <a class="lu-row-btn" href="#join">रजिस्टर करें</a>
       </li>
       <li>
-        <div class="lu-date"><strong>21</strong><span>DEC</span></div>
-        <div class="lu-info"><h3>Rookie Cup · 3v3</h3><p>Under-1000 rank only · 64 teams · double elimination</p></div>
-        <div class="lu-prize"><span>Prize</span><strong>$600</strong></div>
-        <a class="lu-row-btn" href="#join">Register</a>
+        <div class="lu-date"><strong>21</strong><span>दिस</span></div>
+        <div class="lu-info"><h3>रूकी कप · 3v3</h3><p>सिर्फ़ 1000 से नीचे रैंक · 64 टीमें · डबल एलिमिनेशन</p></div>
+        <div class="lu-prize"><span>इनाम</span><strong>$600</strong></div>
+        <a class="lu-row-btn" href="#join">रजिस्टर करें</a>
       </li>
     </ul>
   </section>
 
   <section class="lu-roster" id="roster">
-    <h2>Featured players</h2>
+    <h2>चुनिंदा खिलाड़ी</h2>
     <div class="lu-cards">
-      <article class="lu-card"><span class="lu-avatar">NX</span><h3>Nyx</h3><p>Entry fragger · 1,842 ELO</p></article>
-      <article class="lu-card"><span class="lu-avatar">VX</span><h3>Vex</h3><p>Support · 1,711 ELO</p></article>
-      <article class="lu-card"><span class="lu-avatar">OR</span><h3>Orbit</h3><p>In-game leader · 1,960 ELO</p></article>
-      <article class="lu-card"><span class="lu-avatar">KD</span><h3>Koda</h3><p>Sniper · 1,688 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">NX</span><h3>Nyx</h3><p>एंट्री फ़्रैगर · 1,842 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">VX</span><h3>Vex</h3><p>सपोर्ट · 1,711 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">OR</span><h3>Orbit</h3><p>इन-गेम लीडर · 1,960 ELO</p></article>
+      <article class="lu-card"><span class="lu-avatar">KD</span><h3>Koda</h3><p>स्नाइपर · 1,688 ELO</p></article>
     </div>
   </section>
 
   <section class="lu-community" id="community">
     <div>
-      <h2>Built for the people who show up</h2>
-      <p>Weekly coaching sessions with our top players, a beginner ladder that does not punish you for learning, and a review system where every match gets watched by a moderator.</p>
+      <h2>उनके लिए बना जो सच में आते हैं</h2>
+      <p>हमारे टॉप खिलाड़ियों के साथ हर हफ़्ते कोचिंग सेशन, शुरुआती लोगों के लिए ऐसी लैडर जो सीखने पर सज़ा नहीं देती, और ऐसा रिव्यू सिस्टम जिसमें हर मैच एक मॉडरेटर देखता है।</p>
     </div>
     <ul class="lu-features">
-      <li><strong>Coaching nights</strong><span>Every Tuesday, free for members</span></li>
-      <li><strong>Reviewed matches</strong><span>Anti-cheat review on every bracket</span></li>
-      <li><strong>Open ladder</strong><span>Reset each season, no pay-to-enter</span></li>
+      <li><strong>कोचिंग की रातें</strong><span>हर मंगलवार, मेंबर्स के लिए मुफ़्त</span></li>
+      <li><strong>रिव्यू किए गए मैच</strong><span>हर ब्रैकेट में एंटी-चीट रिव्यू</span></li>
+      <li><strong>खुली लैडर</strong><span>हर सीज़न रीसेट, एंट्री के पैसे नहीं</span></li>
     </ul>
   </section>
 
   <section class="lu-join" id="join">
-    <h2>Season 4 starts in twelve days</h2>
-    <p>Free account, no entry fee, open to players of every rank.</p>
-    <a class="lu-btn" href="index.html">Back to the portfolio</a>
+    <h2>सीज़न 4 बारह दिन में शुरू होगा</h2>
+    <p>मुफ़्त अकाउंट, कोई एंट्री फ़ीस नहीं, हर रैंक के खिलाड़ियों के लिए खुला।</p>
+    <a class="lu-btn" href="index.html">पोर्टफ़ोलियो पर वापस</a>
   </section>
 </main>
 
 <footer class="lu-footer">
-  <p><strong>Concept project.</strong> LevelUp Arena is a fictional gaming community created to demonstrate dark UI design, layout and responsive behaviour. No real tournaments, players or prize money are shown. Built by Gerges Shehata with HTML, CSS and JavaScript.</p>
+  <p><strong>कॉन्सेप्ट प्रोजेक्ट।</strong> LevelUp Arena एक काल्पनिक गेमिंग कम्युनिटी है, जिसे डार्क UI डिज़ाइन, लेआउट और रेस्पॉन्सिव बर्ताव दिखाने के लिए बनाया गया है। यहाँ कोई असली टूर्नामेंट, खिलाड़ी या इनाम की रकम नहीं दिखाई गई। Gerges Shehata ने इसे HTML, CSS और JavaScript से बनाया है।</p>
 </footer>
 <script>
 (function(){var t=document.getElementById('lu-toggle'),n=document.getElementById('lu-nav');if(!t||!n)return;t.addEventListener('click',function(){var o=n.classList.toggle('is-open');t.classList.toggle('is-open',o);t.setAttribute('aria-expanded',o?'true':'false');});})();
