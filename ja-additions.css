@@ -1,3 +1,6 @@
+/* Webfont so the page still renders on devices with no Japanese font installed. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap");
+
 /* ==========================================================================
    ja-additions.css · Japanese (ja) typography
    Apply after style.css, northstar.css, mira.css and levelup.css.
