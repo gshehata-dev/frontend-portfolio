@@ -1,0 +1,116 @@
+:root {
+  --lu-bg: #08090d;
+  --lu-panel: #10131a;
+  --lu-line: #1e2531;
+  --lu-text: #e8edf5;
+  --lu-muted: #8b97a8;
+  --lu-lime: #7cf03d;
+  --lu-cyan: #22d3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--lu-bg) radial-gradient(900px 620px at 86% -8%, rgba(124,240,61,.15), transparent 70%) no-repeat;
+  color: var(--lu-text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+.lu-concept {
+  background: #0f1a10;
+  color: #86b87a;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #1b2a1c;
+}
+.lu-header, main > section, .lu-footer { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.lu-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 20px; padding-bottom: 20px;
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(8,9,13,.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lu-line);
+}
+.lu-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--lu-text); font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: .12em; font-size: .95rem; }
+.lu-brand span:last-child { color: var(--lu-muted); font-weight: 500; letter-spacing: .18em; font-size: .72rem; }
+.lu-bolt { color: var(--lu-lime); font-size: .7rem; }
+.lu-nav { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
+.lu-nav a { color: var(--lu-muted); text-decoration: none; }
+.lu-nav a:hover { color: var(--lu-text); }
+.lu-cta { background: var(--lu-lime); color: #08130a !important; padding: 9px 16px; border-radius: 7px; font-weight: 600; }
+.lu-toggle { display: none; flex-direction: column; gap: 5px; width: 40px; height: 40px; justify-content: center; padding: 0 9px; background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 8px; cursor: pointer; }
+.lu-toggle span { height: 2px; background: var(--lu-text); border-radius: 2px; }
+
+.lu-hero { position: relative; padding-top: 72px; padding-bottom: 64px; overflow: hidden; }
+.lu-glow { display: none; }
+.lu-eyebrow { position: relative; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--lu-lime); font-weight: 600; }
+.lu-hero h1 { position: relative; max-width: 14ch; }
+.lu-lead { position: relative; color: var(--lu-muted); max-width: 54ch; font-size: 1.02rem; }
+.lu-actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 34px; }
+.lu-btn { display: inline-flex; padding: 13px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .93rem; background: var(--lu-lime); color: #08130a; }
+.lu-btn:hover { filter: brightness(1.08); }
+.lu-btn.ghost { background: transparent; color: var(--lu-text); border: 1px solid var(--lu-line); }
+.lu-stats { position: relative; display: flex; flex-wrap: wrap; gap: 34px; list-style: none; padding: 22px 0 0; margin: 0; border-top: 1px solid var(--lu-line); }
+.lu-stats li { display: flex; flex-direction: column; }
+.lu-stats strong { font-family: "Space Grotesk", sans-serif; font-size: 1.7rem; color: var(--lu-lime); }
+.lu-stats span { font-size: .8rem; color: var(--lu-muted); }
+
+.lu-tournaments { padding-top: 30px; padding-bottom: 64px; }
+.lu-section-head { margin-bottom: 24px; }
+.lu-section-head p { color: var(--lu-muted); margin: 0; }
+.lu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.lu-list li { display: grid; grid-template-columns: 78px 1fr auto auto; align-items: center; gap: 20px; background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 12px; padding: 16px 18px; }
+.lu-date { text-align: center; border-right: 1px solid var(--lu-line); padding-right: 12px; }
+.lu-date strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; color: var(--lu-text); }
+.lu-date span { font-size: .68rem; letter-spacing: .14em; color: var(--lu-muted); }
+.lu-info h3 { margin: 0 0 3px; font-size: 1.05rem; }
+.lu-info p { margin: 0; font-size: .85rem; color: var(--lu-muted); }
+.lu-prize { text-align: right; }
+.lu-prize span { display: block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lu-muted); }
+.lu-prize strong { font-family: "Space Grotesk", sans-serif; color: var(--lu-cyan); }
+.lu-row-btn { padding: 9px 16px; border-radius: 7px; border: 1px solid var(--lu-line); color: var(--lu-text); text-decoration: none; font-size: .85rem; }
+.lu-row-btn:hover { border-color: var(--lu-lime); color: var(--lu-lime); }
+
+.lu-roster { padding-top: 20px; padding-bottom: 60px; }
+.lu-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+.lu-card { background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 12px; padding: 20px; }
+.lu-avatar { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: linear-gradient(140deg, rgba(124,240,61,.28), rgba(34,211,238,.22)); color: var(--lu-text); font-family: "Space Grotesk", sans-serif; font-size: .9rem; margin-bottom: 14px; }
+.lu-card h3 { margin: 0 0 2px; font-size: 1rem; }
+.lu-card p { margin: 0; font-size: .82rem; color: var(--lu-muted); }
+
+.lu-community { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 40px; padding-bottom: 60px; border-top: 1px solid var(--lu-line); }
+.lu-community p { color: var(--lu-muted); }
+.lu-features { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.lu-features li { background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 10px; padding: 14px 16px; }
+.lu-features strong { display: block; font-size: .95rem; }
+.lu-features span { font-size: .82rem; color: var(--lu-muted); }
+
+.lu-join { padding-top: 40px; padding-bottom: 64px; border-top: 1px solid var(--lu-line); }
+.lu-join p { color: var(--lu-muted); }
+.lu-footer { padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--lu-line); }
+.lu-footer p { font-size: .8rem; color: var(--lu-muted); max-width: 78ch; }
+
+@media (max-width: 900px) {
+  .lu-cards { grid-template-columns: 1fr 1fr; }
+  .lu-community { grid-template-columns: 1fr; gap: 20px; }
+  .lu-list li { grid-template-columns: 64px 1fr; row-gap: 12px; }
+  .lu-prize { text-align: left; }
+}
+@media (max-width: 700px) {
+  .lu-toggle { display: flex; }
+  .lu-nav { position: absolute; top: calc(100% + 2px); left: 24px; right: 24px; display: none; flex-direction: column; align-items: stretch; gap: 2px; background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 10px; padding: 8px; }
+  .lu-nav.is-open { display: flex; }
+  .lu-nav a { padding: 11px 12px; border-radius: 6px; }
+  .lu-cta { text-align: center; }
+  .lu-hero { padding-top: 46px; }
+  .lu-cards { grid-template-columns: 1fr; }
+}
