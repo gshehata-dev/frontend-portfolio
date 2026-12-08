@@ -81,7 +81,7 @@ for (const page of ["northstar.html", "mira.html", "levelup.html"]) {
   const own = page.replace(".html", ".css");
   check(`${page}: loads its own stylesheet`, new RegExp(`href="${own.replace(".", "\\.")}"`).test(html[page]));
   const local = [...html[page].matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].filter((m) => !/https?:/.test(m[0]));
-  check(`${page}: loads exactly one local stylesheet`, local.length === 1, `found ${local.length}`);
+  check(`${page}: loads its own stylesheet plus lang.css`, local.length === 2, `found ${local.length}`);
 }
 
 // 6. Script parses
@@ -130,6 +130,101 @@ if (live) {
   for (const asset of [...STYLES, "nav.js"]) {
     const res = await fetch(`${LIVE_BASE}/${asset}`);
     check(`live ${asset}: HTTP 200`, res.status === 200, `status ${res.status}`);
+  }
+}
+
+
+// 9. Localized pages: the same structure in the other ten languages.
+// Nothing here compares text to English: each file is checked against its own
+// language code, so a translation is never required to contain English words.
+const LANGS = ["en", "ar", "es", "pt", "fr", "it", "de", "hi", "zh", "ja", "ko"];
+const RTL = new Set(["ar"]);
+const SITE = LIVE_BASE + "/";
+// hreflang carries the canonical published address, which does not move when the
+// suite is pointed at a mirror with SITE_BASE.
+const CANON = "https://gshehata-dev.github.io/frontend-portfolio/";
+const localizedFile = (page, code) => code === "en" ? page : page.replace(/\.html$/, `.${code}.html`);
+const FORBIDDEN = [
+  [/zayro/i, "channel name"],
+  [/youtube\.com\/@/i, "channel link"],
+  [/t\.me\//i, "telegram link"],
+  [/wa\.me\//i, "whatsapp link"],
+  [/instagram\.com\//i, "instagram link"],
+  [/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i, "email address"],
+  [/(\+?\d[\d\s().-]{9,}\d)/, "phone-like number"],
+];
+
+const localized = {};
+for (const page of PAGES) for (const code of LANGS) {
+  const f = localizedFile(page, code);
+  let doc = null;
+  try { doc = readFileSync(join(root, f), "utf8"); } catch (e) { doc = null; }
+  check(`${f}: exists`, !!doc);
+  if (doc) localized[f] = doc;
+}
+
+for (const [f, doc] of Object.entries(localized)) {
+  const code = (f.match(/\.([a-z]{2})\.html$/) || [null, "en"])[1];
+  const page = f.replace(new RegExp(`\\.${code}\\.html$`), ".html").replace(/^(index)\.html$/, "$1.html");
+  const htmlTag = (doc.match(/<html[^>]*>/) || [""])[0];
+  const h1s = doc.match(/<h1[\s>]/gi) || [];
+
+  check(`${f}: html lang is ${code}`, new RegExp(`lang="${code}"`).test(htmlTag), htmlTag.slice(0, 60));
+  check(`${f}: dir is ${RTL.has(code) ? "rtl" : "not rtl"}`, RTL.has(code) ? /dir="rtl"/.test(htmlTag) : !/dir="rtl"/.test(htmlTag));
+  check(`${f}: has a title`, /<title>[^<]{10,}<\/title>/.test(doc));
+  check(`${f}: exactly one h1`, h1s.length === 1, `found ${h1s.length}`);
+  check(`${f}: loads lang.css`, /href="lang\.css"/.test(doc));
+
+  const alts = {};
+  for (const m of doc.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)) {
+    const h = (m[0].match(/hreflang="([^"]*)"/) || [null, ""])[1];
+    const href = (m[0].match(/href="([^"]*)"/) || [null, ""])[1];
+    if (h) alts[h] = href;
+  }
+  const missing = LANGS.filter((c) => !alts[c]);
+  check(`${f}: hreflang for all eleven languages`, missing.length === 0, `missing ${missing.join(", ")}`);
+  const wrong = LANGS.filter((c) => alts[c] && alts[c] !== `${CANON}${localizedFile(page, c)}`);
+  check(`${f}: every hreflang points at the right page`, wrong.length === 0, wrong.map((c) => `${c}→${alts[c]}`).join(" "));
+  check(`${f}: x-default points at the English page`, alts["x-default"] === `${CANON}${localizedFile(page, "en")}`);
+
+  const block = (doc.match(/<nav[^>]*class="[^"]*\blang\b[^"]*"[\s\S]*?<\/nav>/) || [""])[0];
+  const links = [...block.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+  const targets = LANGS.filter((c) => c !== code).map((c) => localizedFile(page, c));
+  const unreached = targets.filter((t) => !links.some((l) => l.includes(`href="${t}"`)));
+  check(`${f}: switcher lists every other language`, block && links.length === 10 && unreached.length === 0, `${links.length} links, missing ${unreached.join(", ")}`);
+  check(`${f}: switcher marks the current language`, /aria-current="true"/.test(block));
+
+  const scan = doc.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
+  const hits = [];
+  for (const [re, label] of FORBIDDEN) {
+    const m = scan.match(re);
+    if (m) hits.push(`${label}: ${String(m[0]).slice(0, 30)}`);
+  }
+  check(`${f}: no channel name, email or phone`, hits.length === 0, hits.join(" | "));
+
+  const broken = [];
+  for (const m of doc.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    const v = m[1];
+    if (/^(https?:|mailto:|tel:|#|data:)/i.test(v)) continue;
+    const target = v.split("#")[0].split("?")[0];
+    if (target && !existsSync(join(root, target))) broken.push(v);
+  }
+  check(`${f}: local links and assets resolve`, broken.length === 0, broken.join(", "));
+}
+
+// 10. The localized pages answer on the published site, in their own language
+if (live) {
+  for (const page of PAGES) for (const code of LANGS) {
+    const f = localizedFile(page, code);
+    if (!localized[f]) continue;
+    try {
+      const res = await fetch(`${SITE}${f}`, { redirect: "follow" });
+      const body = await res.text();
+      check(`live ${f}: HTTP 200`, res.status === 200, `status ${res.status}`);
+      check(`live ${f}: served in ${code}`, new RegExp(`<html[^>]*lang="${code}"`).test(body));
+    } catch (e) {
+      check(`live ${f}: reachable`, false, e.message);
+    }
   }
 }
 
