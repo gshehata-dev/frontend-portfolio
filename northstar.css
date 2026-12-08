@@ -96,6 +96,7 @@ p { margin: 0 0 1em; }
 .ns-steps p { margin: 0; font-size: .92rem; color: var(--ns-muted); }
 
 .ns-quote { padding-top: 40px; padding-bottom: 60px; }
+.ns-quote:empty { padding: 0; }
 .ns-quote blockquote { margin: 0; background: var(--ns-mint); border-left: 3px solid var(--ns-green); border-radius: 0 12px 12px 0; padding: 28px 30px; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.35; }
 .ns-quote cite { display: block; margin-top: 14px; font-family: "Inter", sans-serif; font-size: .82rem; font-style: normal; color: var(--ns-muted); }
 

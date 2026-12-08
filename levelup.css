@@ -68,7 +68,7 @@ p { margin: 0 0 1em; }
 .lu-section-head { margin-bottom: 24px; }
 .lu-section-head p { color: var(--lu-muted); margin: 0; }
 .lu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.lu-list li { display: grid; grid-template-columns: 78px 1fr auto auto; align-items: center; gap: 20px; background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 12px; padding: 16px 18px; }
+.lu-list li { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 20px; background: var(--lu-panel); border: 1px solid var(--lu-line); border-radius: 12px; padding: 16px 18px; }
 .lu-date { text-align: center; border-right: 1px solid var(--lu-line); padding-right: 12px; }
 .lu-date strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; color: var(--lu-text); }
 .lu-date span { font-size: .68rem; letter-spacing: .14em; color: var(--lu-muted); }
