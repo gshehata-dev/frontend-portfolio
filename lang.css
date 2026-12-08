@@ -4,11 +4,21 @@
 
 .lang {
   position: relative;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* inherits the page's own stack, so the current-language label renders in its
+     own script instead of falling back to Inter, which has no CJK glyphs */
+  font-family: inherit;
   font-size: .82rem;
   line-height: 1.2;
   font-weight: 500;
 }
+/* Each name in the list renders in its own script. The items carry lang, so the
+   browser picks the right stack even when the page is set in another script. */
+.lang :lang(ar) { font-family: "Noto Naskh Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+.lang :lang(hi) { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; }
+.lang :lang(zh) { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.lang :lang(ja) { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif; }
+.lang :lang(ko) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+
 .lang details { position: relative; }
 .lang summary {
   cursor: pointer;
