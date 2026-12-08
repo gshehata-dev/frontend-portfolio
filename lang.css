@@ -99,6 +99,9 @@ html[lang="ko"] body * {
 /* Right-to-left: the panel opens from the inline-start edge, and the wide
    letter-spacing used for Latin eyebrows does not suit Arabic script. */
 html[dir="rtl"] .lang ul { inset-inline-start: 0; inset-inline-end: auto; }
+/* The Latin "Language" label reads badly once the header mirrors, so the
+   pill shows only the current language name on RTL pages. */
+html[dir="rtl"] .lang-label { display: none; }
 html[dir="rtl"] .mv-meta,
 html[dir="rtl"] .mv-eyebrow,
 html[dir="rtl"] .ns-eyebrow,
