@@ -1,0 +1,77 @@
+/* ============================================================
+   hi-additions.css — Hindi build of the portfolio
+   ------------------------------------------------------------
+   Every rule is scoped to html[lang="hi"], so nothing here can
+   affect the English or Arabic pages.
+
+   HOW TO MERGE
+   1. The @import line goes at the very top of each stylesheet
+      (above the first rule), once per file.
+   2. The SHARED block goes into all four stylesheets.
+   3. Each PAGE block goes only into the stylesheet named above it.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap");
+
+/* ---------- SHARED — paste into all four stylesheets ---------- */
+
+/* Inter has no Devanagari glyphs, so Hindi text falls back to the OS font.
+   Noto Sans Devanagari keeps the same clean, neutral texture as Inter. */
+html[lang="hi"] body,
+html[lang="hi"] button,
+html[lang="hi"] input {
+  font-family: "Noto Sans Devanagari", "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+/* The design tracks its small uppercase labels out. Devanagari vowel signs sit
+   above and below the baseline, so tracking only makes the line airy and, at
+   the tight negative values on headings, can make matras collide. */
+html[lang="hi"] * { letter-spacing: normal; }
+
+/* ...except the Latin wordmark, which keeps its tracking. */
+html[lang="hi"] .lu-brand,
+html[lang="hi"] .lu-brand span,
+html[lang="hi"] .thumb-levelup-title { letter-spacing: .12em; }
+
+/* Devanagari needs a taller line box than the Latin-tuned 1.02–1.1 in the
+   source, or the matras are clipped at the top of the line. */
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3 { line-height: 1.3; }
+
+
+/* ---------- style.css — index.html ---------- */
+
+/* Nothing beyond the shared block. This page has no serif headings, so the
+   body font above already covers the h1, the eyebrow and every label. */
+
+
+/* ---------- northstar.css — northstar.html ---------- */
+
+/* The page is set in Instrument Serif. Noto Serif Devanagari keeps the
+   editorial serif voice for the headings. */
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3 { font-family: "Noto Serif Devanagari", "Instrument Serif", Georgia, serif; }
+
+
+/* ---------- mira.css — mira.html ---------- */
+
+html[lang="hi"] h1,
+html[lang="hi"] h2 { font-family: "Noto Serif Devanagari", "Instrument Serif", Georgia, serif; }
+
+/* The "MV" monogram is a Latin mark and stays in the original face. */
+html[lang="hi"] .mv-brand,
+html[lang="hi"] .mv-portrait span { font-family: "Instrument Serif", Georgia, serif; }
+
+
+/* ---------- levelup.css — levelup.html ---------- */
+
+/* Space Grotesk has no Devanagari; Noto Sans Devanagari Bold carries the
+   same heavy, geometric weight. */
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3 {
+  font-family: "Noto Sans Devanagari", "Space Grotesk", sans-serif;
+  font-weight: 700;
+}

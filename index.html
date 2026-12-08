@@ -9,6 +9,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rtl-additions.css">
+<link rel="stylesheet" href="hi-additions.css">
+<link rel="stylesheet" href="zh-additions.css">
+<link rel="stylesheet" href="ja-additions.css">
+<link rel="stylesheet" href="ko-additions.css">
+<link rel="stylesheet" href="lang.css">
+<link rel="alternate" hreflang="en" href="https://gshehata-dev.github.io/frontend-portfolio/index.html">
+<link rel="alternate" hreflang="ar" href="https://gshehata-dev.github.io/frontend-portfolio/index.ar.html">
+<link rel="alternate" hreflang="es" href="https://gshehata-dev.github.io/frontend-portfolio/index.es.html">
+<link rel="alternate" hreflang="pt" href="https://gshehata-dev.github.io/frontend-portfolio/index.pt.html">
+<link rel="alternate" hreflang="fr" href="https://gshehata-dev.github.io/frontend-portfolio/index.fr.html">
+<link rel="alternate" hreflang="it" href="https://gshehata-dev.github.io/frontend-portfolio/index.it.html">
+<link rel="alternate" hreflang="de" href="https://gshehata-dev.github.io/frontend-portfolio/index.de.html">
+<link rel="alternate" hreflang="hi" href="https://gshehata-dev.github.io/frontend-portfolio/index.hi.html">
+<link rel="alternate" hreflang="zh" href="https://gshehata-dev.github.io/frontend-portfolio/index.zh.html">
+<link rel="alternate" hreflang="ja" href="https://gshehata-dev.github.io/frontend-portfolio/index.ja.html">
+<link rel="alternate" hreflang="ko" href="https://gshehata-dev.github.io/frontend-portfolio/index.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://gshehata-dev.github.io/frontend-portfolio/index.html">
 </head>
 <body>
 <header class="site-header">
@@ -21,7 +39,25 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <nav class="lang" aria-label="Language">
+    <details>
+      <summary><span class="lang-current">English</span></summary>
+      <ul>
+      <li><span aria-current="true" lang="en">English</span></li>
+      <li><a href="index.ar.html" lang="ar" hreflang="ar">العربية</a></li>
+      <li><a href="index.es.html" lang="es" hreflang="es">Español</a></li>
+      <li><a href="index.pt.html" lang="pt" hreflang="pt">Português</a></li>
+      <li><a href="index.fr.html" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="index.it.html" lang="it" hreflang="it">Italiano</a></li>
+      <li><a href="index.de.html" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="index.hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+      <li><a href="index.zh.html" lang="zh" hreflang="zh">中文</a></li>
+      <li><a href="index.ja.html" lang="ja" hreflang="ja">日本語</a></li>
+      <li><a href="index.ko.html" lang="ko" hreflang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </nav>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-open-label="Open menu" data-close-label="Close menu" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
 </header>

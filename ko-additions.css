@@ -1,0 +1,66 @@
+/* ==========================================================================
+   ko-additions.css · Korean (ko) typography
+   Apply after style.css, northstar.css, mira.css and levelup.css.
+   Selectors are scoped with :lang(ko), so the same file can be loaded globally
+   without touching any English page.
+   ========================================================================== */
+
+/* Body: Korean sans after Inter, roomier leading, and keep-all so words are
+   never split in the middle (Hangul breaks between any two syllables by
+   default, which shreds words like 웹사이트). */
+:lang(ko) body {
+  font-family: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+/* Headings: Instrument Serif has no Hangul glyphs, so name a Korean serif next
+   in line. Zero tracking (the source uses -0.01em) and a line-height that fits
+   the full em box. */
+:lang(ko) h1,
+:lang(ko) h2,
+:lang(ko) h3 {
+  font-family: "Instrument Serif", "Nanum Myeongjo", "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  letter-spacing: 0;
+  line-height: 1.32;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+/* levelup.html is a gothic/sans design, so it keeps a Korean sans (higher
+   specificity than the rule above). */
+:lang(ko) .lu-hero h1,
+:lang(ko) .lu-tournaments h2,
+:lang(ko) .lu-roster h2,
+:lang(ko) .lu-community h2,
+:lang(ko) .lu-join h2,
+:lang(ko) .lu-info h3,
+:lang(ko) .lu-card h3 {
+  font-family: "Space Grotesk", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.32;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+/* Headlines: ~12% smaller than the Latin sizes, and max-width in em instead of
+   ch (14ch was only ~8 characters wide, which forced three lines). Korean needs
+   the widest measure of the three because words cannot break. */
+:lang(ko) .hero h1    { font-size: clamp(2rem,   4.6vw, 3.4rem); max-width: 17em; }
+:lang(ko) .ns-hero h1 { font-size: clamp(1.9rem, 4vw,   2.9rem); max-width: 16em; }
+:lang(ko) .mv-hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.9rem); max-width: 13em; }
+:lang(ko) .lu-hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); max-width: 13em; }
+
+/* Synthetic italic on Hangul looks like a skew, not a typeface. */
+:lang(ko) .mv-hero h1 em { font-style: normal; }
+
+/* Micro-labels that held English uppercase. */
+:lang(ko) :is(.eyebrow, .tag, .concept-note, .ns-eyebrow, .ns-panel-foot,
+              .ns-steps span, .mv-concept, .mv-meta, .lu-concept,
+              .lu-eyebrow, .lu-date span, .lu-prize span,
+              .about-text h3, .about-side h3) {
+  letter-spacing: .04em;
+}
+
+/* Pull quote: 1.35 was tight for CJK. */
+:lang(ko) blockquote { line-height: 1.7; }
