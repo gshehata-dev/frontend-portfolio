@@ -84,8 +84,8 @@ for (const page of PAGES) {
   const local = [...html[page].matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)]
     .filter((m) => !/https?:/.test(m[0]))
     .map((m) => (m[0].match(/href="([^"]+)"/) || [])[1]);
-  const expected = [own, ...LAYERS];
-  check(`${page}: loads its own stylesheet, the five language layers and lang.css`,
+  const expected = [own, "lang.css"];
+  check(`${page}: loads only its own stylesheet and lang.css`,
     local.length === expected.length && expected.every((f) => local.includes(f)),
     `found ${local.join(", ")}`);
 }
@@ -180,6 +180,19 @@ for (const [f, doc] of Object.entries(localized)) {
   check(`${f}: has a title`, /<title>[^<]{10,}<\/title>/.test(doc));
   check(`${f}: exactly one h1`, h1s.length === 1, `found ${h1s.length}`);
   check(`${f}: loads lang.css`, /href="lang\.css"/.test(doc));
+
+  const layerFor = { ar: "rtl-additions.css", hi: "hi-additions.css", zh: "zh-additions.css", ja: "ja-additions.css", ko: "ko-additions.css" };
+  const pageCss = page === "index.html" ? "style.css" : page.replace(/\.html$/, ".css");
+  const cssLinks = [...doc.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)]
+    .filter((m) => !/https?:/.test(m[0]))
+    .map((m) => (m[0].match(/href="([^"]+)"/) || [])[1]);
+  const want = [pageCss, ...(layerFor[code] ? [layerFor[code]] : []), "lang.css"];
+  check(`${f}: loads only its own stylesheet, its language layer and lang.css`,
+    cssLinks.length === want.length && want.every((x) => cssLinks.includes(x)),
+    `found ${cssLinks.join(", ")}`);
+  const foreign = cssLinks.filter((x) => LAYERS.includes(x) && x !== layerFor[code] && x !== "lang.css");
+  check(`${f}: no other language's layer`, foreign.length === 0, foreign.join(", "));
+  check(`${f}: ${f.startsWith("index") ? "loads" : "does not load"} nav.js`, /src="nav\.js"/.test(doc) === f.startsWith("index"));
 
   const alts = {};
   for (const m of doc.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)) {
