@@ -15,6 +15,8 @@ const LANG_NAMES = { en:"English", ar:"العربية", es:"Español", pt:"Portu
 
 const fileFor = (page, code) => code === "en" ? `${page}.html` : `${page}.${code}.html`;
 
+const GATES = ["exists", "structure", "lang", "hreflang", "switcher", "untranslated", "forbidden", "assets"];
+
 const fails = [];
 const fail = (gate, file, msg) => fails.push(`[${gate}] ${file}: ${msg}`);
 
@@ -188,10 +190,9 @@ for (const page of PAGES) for (const code of LANGS) {
 }
 
 // ---------- report ----------
-const gates = [...new Set(fails.map(f => f.slice(1, f.indexOf("]"))))];
 console.log(`checked ${PAGES.length * LANGS.length} files under ${ROOT}`);
 if (!fails.length) {
-  console.log("PASS: every gate passed (" + gates.length + " gates)");
+  console.log(`PASS: every gate passed (${GATES.length} gates: ${GATES.join(", ")})`);
   process.exit(0);
 }
 for (const f of fails) console.log("FAIL " + f);

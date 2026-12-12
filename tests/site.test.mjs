@@ -2,6 +2,7 @@
 // No dependencies. Run from the site folder:
 //   node tests/site.test.mjs           -> checks the files on disk
 //   node tests/site.test.mjs --live    -> also checks the published URLs
+//                                         (GitHub Pages by default; set SITE_BASE=<url> to test another host)
 //
 // Exit code 0 = every check passed, 1 = at least one failure.
 
@@ -13,7 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = ["index.html", "northstar.html", "mira.html", "levelup.html"];
 const STYLES = ["style.css", "northstar.css", "mira.css", "levelup.css"];
 const LAYERS = ["rtl-additions.css", "hi-additions.css", "zh-additions.css", "ja-additions.css", "ko-additions.css", "lang.css"];
-const LIVE_BASE = (process.env.SITE_BASE || "https://frontend-developer-portfolio.surge.sh").replace(/\/+$/, "");
+const LIVE_BASE = (process.env.SITE_BASE || "https://gshehata-dev.github.io/frontend-portfolio").replace(/\/+$/, "");
 const live = process.argv.includes("--live");
 
 let pass = 0;
