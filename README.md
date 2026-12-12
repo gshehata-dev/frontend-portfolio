@@ -27,6 +27,8 @@ Shared pieces: `nav.js` (menu toggle), `lang.css` (language switcher),
 `ko-additions.css` (script and direction fixes), `favicon.svg` / `favicon.ico`,
 `og-cover.png` (social preview).
 
+Each page loads only its own stylesheet, its own language layer (rtl/hi/zh/ja/ko) and `lang.css`; `nav.js` is on the hub pages only.
+
 Every page carries `hreflang` alternates for all 11 languages plus `x-default`,
 Open Graph and Twitter card tags, and a language switcher. Navigation stays
 inside the current language: the logo, the project cards and the "back to the
