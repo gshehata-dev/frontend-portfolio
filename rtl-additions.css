@@ -100,3 +100,14 @@ html[dir="rtl"] .lu-date {
 
 /* Prize figures align towards the register button, which is now on the left. */
 html[dir="rtl"] .lu-prize { text-align: left; }
+/* Keep the full concept disclosure readable on narrow Arabic layouts. */
+@media (max-width: 480px) {
+  html[dir="rtl"] :is(.concept-note, .mv-concept, .lu-concept) {
+    box-sizing: border-box;
+    padding-inline: max(16px, calc((100% - 16rem) / 2));
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    line-height: 1.5;
+  }
+}
