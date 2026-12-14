@@ -4,13 +4,19 @@
 // Exit 0 = every gate passed, 1 = at least one failure.
 // No dependencies. Reads only local files.
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.argv[2] || ".";
 const BASE = "https://gshehata-dev.github.io/frontend-portfolio/";
-const PAGES = ["index", "northstar", "mira", "levelup"];
 const LANGS = ["en", "ar", "es", "pt", "fr", "it", "de", "hi", "zh", "ja", "ko"];
+// Pages are discovered from disk, never hardcoded: a new page cannot escape the gates.
+const pageOf = (f) => {
+  const base = f.replace(/\.html$/, "");
+  const m = base.match(/^(.*)\.([a-z]{2})$/);
+  return m && LANGS.includes(m[2]) ? m[1] : base;
+};
+const PAGES = [...new Set(readdirSync(ROOT).filter((f) => f.endsWith(".html")).map(pageOf))].sort();
 const LANG_NAMES = { en:"English", ar:"العربية", es:"Español", pt:"Português", fr:"Français", it:"Italiano", de:"Deutsch", hi:"हिन्दी", zh:"中文", ja:"日本語", ko:"한국어" };
 
 const fileFor = (page, code) => code === "en" ? `${page}.html` : `${page}.${code}.html`;
@@ -170,8 +176,19 @@ const LOCAL_TERMS = (() => {
   return [...new Set([...fromEnv, ...fromFile])];
 })();
 
+// Fallback terms live in the code so a clean clone still guards, stored as char
+// codes so the public repo never contains them as readable words.
+const decodeTerm = (codes) => String.fromCharCode(...codes);
+const FALLBACK_TERMS = [decodeTerm([122, 97, 121, 114, 111])];
+const TERMS = [...new Set([...FALLBACK_TERMS, ...LOCAL_TERMS])];
+// Fail closed: a guard that checks nothing must never report PASS.
+if (TERMS.length === 0) {
+  console.error("gate 7: no forbidden terms configured (.gates.local missing and GATE_FORBIDDEN empty)");
+  process.exit(1);
+}
+
 const FORBIDDEN = [
-  ...LOCAL_TERMS.map((t) => [new RegExp(escapeRe(t), "i"), "forbidden term"]),
+  ...TERMS.map((t) => [new RegExp(escapeRe(t), "i"), "forbidden term"]),
   [/youtube\.com\/@/i, "channel link"],
   [/t\.me\//i, "telegram link"],
   [/wa\.me\//i, "whatsapp link"],

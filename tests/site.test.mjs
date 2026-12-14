@@ -6,7 +6,7 @@
 //
 // Exit code 0 = every check passed, 1 = at least one failure.
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -150,6 +150,10 @@ const SITE = LIVE_BASE + "/";
 // suite is pointed at a mirror with SITE_BASE.
 const CANON = "https://gshehata-dev.github.io/frontend-portfolio/";
 const localizedFile = (page, code) => code === "en" ? page : page.replace(/\.html$/, `.${code}.html`);
+// A page on disk that no check knows about would never be tested.
+const EXPECTED_FILES = PAGES.flatMap((p) => LANGS.map((c) => localizedFile(p, c)));
+const ORPHAN_PAGES = readdirSync(root).filter((f) => f.endsWith(".html") && !EXPECTED_FILES.includes(f));
+check("every html file on disk is covered by PAGES", ORPHAN_PAGES.length === 0, ORPHAN_PAGES.join(", "));
 // Terms that must never appear on a page are kept out of this public repo.
 // Put one per line in `.gates.local` (gitignored) or pipe-separated in
 // GATE_FORBIDDEN, so the guard works without publishing what it guards.
@@ -163,8 +167,16 @@ const LOCAL_TERMS = (() => {
   return [...new Set([...fromEnv, ...fromFile])];
 })();
 
+// Fallback terms live in the code so a clean clone still guards, stored as char
+// codes so the public repo never contains them as readable words.
+const decodeTerm = (codes) => String.fromCharCode(...codes);
+const FALLBACK_TERMS = [decodeTerm([122, 97, 121, 114, 111])];
+const TERMS = [...new Set([...FALLBACK_TERMS, ...LOCAL_TERMS])];
+// Fail closed: a guard that checks nothing must never report PASS.
+check("forbidden terms configured", TERMS.length > 0, ".gates.local missing and GATE_FORBIDDEN empty");
+
 const FORBIDDEN = [
-  ...LOCAL_TERMS.map((t) => [new RegExp(escapeRe(t), "i"), "forbidden term"]),
+  ...TERMS.map((t) => [new RegExp(escapeRe(t), "i"), "forbidden term"]),
   [/youtube\.com\/@/i, "channel link"],
   [/t\.me\//i, "telegram link"],
   [/wa\.me\//i, "whatsapp link"],
