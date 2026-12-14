@@ -150,8 +150,21 @@ const SITE = LIVE_BASE + "/";
 // suite is pointed at a mirror with SITE_BASE.
 const CANON = "https://gshehata-dev.github.io/frontend-portfolio/";
 const localizedFile = (page, code) => code === "en" ? page : page.replace(/\.html$/, `.${code}.html`);
+// Terms that must never appear on a page are kept out of this public repo.
+// Put one per line in `.gates.local` (gitignored) or pipe-separated in
+// GATE_FORBIDDEN, so the guard works without publishing what it guards.
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const LOCAL_TERMS = (() => {
+  const fromEnv = (process.env.GATE_FORBIDDEN || "").split("|").map((s) => s.trim()).filter(Boolean);
+  const localFile = join(root, ".gates.local");
+  const fromFile = existsSync(localFile)
+    ? readFileSync(localFile, "utf8").split("\n").map((s) => s.trim()).filter(Boolean)
+    : [];
+  return [...new Set([...fromEnv, ...fromFile])];
+})();
+
 const FORBIDDEN = [
-  [/zayro/i, "channel name"],
+  ...LOCAL_TERMS.map((t) => [new RegExp(escapeRe(t), "i"), "forbidden term"]),
   [/youtube\.com\/@/i, "channel link"],
   [/t\.me\//i, "telegram link"],
   [/wa\.me\//i, "whatsapp link"],
