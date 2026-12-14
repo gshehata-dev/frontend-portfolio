@@ -1,0 +1,19 @@
+name: gates
+# A guard that only runs by hand is a guard that gets forgotten: every push and
+# every pull request runs the quality gates and the site tests.
+on:
+  push:
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Quality gates
+        run: node gates.mjs
+      - name: Site tests
+        run: node tests/site.test.mjs
